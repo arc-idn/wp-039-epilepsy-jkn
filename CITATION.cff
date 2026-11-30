@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this paper, its code or its tables, please cite the working paper as below."
+type: software
+title: "Epilepsy in Indonesia’s National Health Insurance, 2015-2024"
+version: "1"
+date-released: 2026-11-29
+url: "https://arcinstitute.or.id/working-papers/39/"
+repository-code: "https://github.com/arc-idn/wp-039-epilepsy-jkn"
+license:
+  - CC-BY-4.0
+  - MIT
+authors:
+  - name: "ARC Research Center, Non-Communicable Diseases"
+abstract: "Epilepsy is a common brain disease, and control depends on diagnosis, review and an unbroken supply of an antiseizure medicine for years (Fiest et al., 2017; Kwan & Brodie, 2000). The national health insurance scheme, Jaminan Kesehatan Nasional (JKN), covers most of the Indonesian population. Little is known from JKN claims about the number of people served for epilepsy, how long patients stay in the claims, how the diagnosis and the emergency form of the disease are recorded, what care costs or whether access is equal between members. The analysis described epilepsy in JKN claims from 2015 to 2024. Eight questions covered the size and trend of the served population, patient profile and geography, the pathway into care, continuity, status epilepticus, hospital stay and comorbidity, cost and inequality."
+keywords:
+  - "JKN Services"
+  - "loss to follow-up"
+  - "anti-seizure medication"
+  - "unspecified coding"
+  - "readmission"
+  - "JKN claims"
+  - "equity"
+  - "anchor gate"
+  - "case fatality"
+preferred-citation:
+  type: report
+  title: "Epilepsy in Indonesia’s National Health Insurance, 2015-2024"
+  authors:
+    - name: "ARC Research Center, Non-Communicable Diseases"
+  institution:
+    name: "ARC Institute"
+  collection-title: "ARC Working Papers"
+  number: "39"
+  volume: 1
+  issue: "2"
+  version: "1"
+  year: 2026
+  month: 11
+  date-published: 2026-11-29
+  url: "https://arcinstitute.or.id/working-papers/39/"
+  license: CC-BY-4.0

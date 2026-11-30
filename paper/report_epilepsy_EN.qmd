@@ -1,0 +1,111 @@
+---
+title: "Epilepsy in Indonesia's National Health Insurance, 2015-2024"
+subtitle: "How many patients are served, how long patients stay in the claims, how the emergency is recorded, what the care costs and whether access is equal"
+author: "ARC Research Center, Non-Communicable Diseases"
+date: "2026-11-26"
+date-format: "D MMMM YYYY"
+pagetitle: "Epilepsy in Indonesia's National Health Insurance, 2015-2024 | ARC Institute"
+---
+
+```{=html}
+<!--
+==============================================================================
+Epilepsy in Indonesia's National Health Insurance (JKN), 2015-2024  (canonical paper, English)
+
+HOW TO RUN IN RSTUDIO
+  1. Open NCD-Y-03.Rproj (in the parent folder) in RStudio.
+  2. Open this file, analysis/report_epilepsy_EN.qmd, and press Render (or run quarto render report_epilepsy_EN.qmd in the analysis
+     folder). Output: analysis/report_epilepsy_EN.html. The numbers behind every exhibit go to analysis/outputs/tables/, one workbook of
+     them to analysis/outputs/NCD-Y-03_report_tables.xlsx, and the register of every number in the text to analysis/outputs/_numbers.csv.
+     The render takes about two minutes and needs no database and no password.
+  The paper starts from the 65 aggregate tables of the engine run of 5 September 2026 (epilepsy_jkn_aggregates.rds) and from the hospital
+  claims of the 9,467 case patients in data/raw/ (written once by R/00_extract.R, which needs database read access and is run by an
+  authorised person). The render checks the raw claims against the engine before it uses them.
+
+FLOW
+  epilepsy_jkn_aggregates.rds                   the 65 aggregate tables the engine wrote (list A); stays in analysis/ because the
+                                                paper-build script reads it from there
+  data/frozen/anchor/                           the anchor gate result against 89 published DJSN values
+  data/frozen/ent_companion/, prostate_companion/  frozen tables of the earlier analyses of ear, nose and throat claims and of prostate claims (comparisons only)
+  data/published_values.csv                     the 89 published values with workbook, sheet and column
+  data/raw/epilepsy_fkrtl_claims.csv.gz         hospital claims of the case patients with FKL47 and FKL48, from R/00_extract.R
+  R/02_setup.R                                  packages, options, ARC style (R/arc_style.R)
+  R/03_load.R                                   list A, comorbidity (R/comorbidity.R) and cost (R/01_cost.R) from the raw claims, English labels
+  R/04_house.R                                  chart colours, chart theme, helpers that write the numbers behind every exhibit
+  R/05_text_helpers.R, R/06_numbers.R           number register of the text
+  R/07_figures.R, R/08_tables.R                 every figure and every table
+  R/09_workbook.R, R/10_revisions.R             companion workbook; rows of the revision history
+  sections/*.qmd                                the chapters of the paper
+  references.bib, R/apa.csl                     the sources and their style
+  R/sql_engine/                                 the database engine and the anchor gate that wrote the aggregate tables (kept for the record)
+  outputs/                                      everything the render writes
+==============================================================================
+-->
+```
+
+```{r}
+#| label: setup
+#| include: false
+# Setup of the render: stops unless the render runs in the analysis folder (Quarto runs the chunks of a document in the folder of the
+# document), then runs the steps of the paper in order. Reads epilepsy_jkn_aggregates.rds, data/frozen/ and data/raw/; writes outputs/.
+stopifnot(file.exists("report_epilepsy_EN.qmd"))
+source(file.path("R", "02_setup.R"))          # step 2: packages, options, ARC style
+source(file.path("R", "03_load.R"))           # step 3: list A, comorbidity and cost from the raw claims, anchor gate, English labels
+source(file.path("R", "04_house.R"))          # step 4: chart colours, chart theme, helpers of the exhibits
+source(file.path("R", "05_text_helpers.R"))   # step 5: number register, table helper, run information
+source(file.path("R", "06_numbers.R"))        # step 6: every number quoted in the text, registered once
+source(file.path("R", "07_figures.R"))        # step 7: figures
+source(file.path("R", "08_tables.R"))         # step 8: tables
+source(file.path("R", "09_workbook.R"))       # step 9: companion workbook
+knitr::opts_chunk$set(dev = "svglite", fig.ext = "svg", fig.align = "center", out.width = "100%")   # vector figures
+```
+
+::: {.edition-line}
+**Edition 8, 26 November 2026.**
+
+**Author and analysis:** ARC Research Center, Non-Communicable Diseases.
+:::
+
+# Abstract {.unnumbered}
+
+**Background.** Epilepsy is a common brain disease, and control depends on diagnosis, review and an unbroken supply of an antiseizure medicine for years [@fiest2017; @kwan2000]. The national health insurance scheme, *Jaminan Kesehatan Nasional* (JKN), covers most of the Indonesian population. Little is known from JKN claims about the number of people served for epilepsy, how long patients stay in the claims, how the diagnosis and the emergency form of the disease are recorded, what care costs or whether access is equal between members. The analysis described epilepsy in JKN claims from 2015 to 2024. Eight questions covered the size and trend of the served population, patient profile and geography, the pathway into care, continuity, status epilepticus, hospital stay and comorbidity, cost and inequality.
+
+**Methods.** The analysis used the regular sample of the BPJS Kesehatan Sample Data, about one per cent of members, weighted to national projections. A patient was a member with at least one claim coded ICD-10 G40 or G41. The cohort included `r N$n_cohort$text` patients among `r N$n_members$text` members. The analysis described served patients per 100,000 members, years with a claim per patient, the diagnostic group, status epilepticus episodes, case fatality and thirty-day readmission. The analysis also covered comorbidity among `r N$n_hosp$text` patients with a hospital claim, hospital spending based on the verified amount and inequality by membership segment, crude and standardised for age. An anchor gate compared the sample with `r N$n_anchor$text` published national values. The descriptive analysis read the exhibits against seven hypotheses in the framework.
+
+**Findings.** The weighted number of patients served rose from `r N$w15$text` in 2015 to `r N$w24$text` in 2024, while the served rate rose from `r N$rate15$text` to `r N$rate24$text` per 100,000 members. Of the patients, `r N$single_pct$text` had an epilepsy claim in one year only and `r N$ge3_pct$text` in three years or more. Claims recorded a code for other or unspecified epilepsy for `r N$strata_unspec$text` of patients. Case fatality among inpatient status epilepticus claims was `r N$status_cfr$text`. The emergency flag was set on `r N$status_igd$text` of status epilepticus episodes. Of the index admissions, `r N$readmit_pct$text` were followed by another admission within thirty days. Based on the verified amount, hospital spending reached IDR `r N$ct_bn24$text` billion in 2024. Inpatient care was `r N$ct_inp_spend$text` of the spending on `r N$ct_inp_claims$text` of the claims, and the top 10% of patients carried `r N$ct_p10$text` of the spending. The ratio between the highest and the lowest membership segment was `r N$ses_ratio_crude$text` before and `r N$ses_ratio_std$text` after standardising for age. The served rate was `r N$prov_ratio$text` times higher in `r N$prov_hi_name$text` than in `r N$prov_lo_name$text`. The weighted membership roster of the sample exceeded published membership by `r N$gap_all_lo$text` to `r N$gap_all_hi$text`. The weighted levels are therefore orders of magnitude.
+
+**Interpretation.** **JKN claims show a rapidly growing number of people served for epilepsy, and most patients are seen in one year only and then leave the records.** The served rate is a floor under the disease, because people who do not seek care or whose diagnosis is not coded are absent. The code for unspecified epilepsy, the emergency flag and the cost of a status epilepticus episode point to a status epilepticus series that follows coding practice as much as disease. Standardising for age barely changes the gradient between membership segments, and the provincial gap is wide. Claims do not record antiseizure medicines, so the paper cannot say whether patients who leave the records receive treatment elsewhere. The sample does not reproduce the published national scale. Linking claims to dispensing records of antiseizure medicines and tracking the share of patients with a claim in the year after the first contact, the share of claims with a recorded seizure type and the served rate by province would allow monitoring of continuity, coding and access.
+
+**Keywords:** epilepsy; status epilepticus; continuity of care; national health insurance; claims data; health care costs; health inequality; Indonesia; JKN
+
+{{< include sections/p01_introduction.qmd >}}
+
+{{< include sections/p02_framework.qmd >}}
+
+{{< include sections/p03_data.qmd >}}
+
+{{< include sections/p05_methods.qmd >}}
+
+{{< include sections/p06_results.qmd >}}
+
+{{< include sections/p08_discussion.qmd >}}
+
+{{< include sections/p09_data_required.qmd >}}
+
+{{< include sections/p11_answers.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
+
+{{< include sections/p10_appendix.qmd >}}
+
+```{r}
+#| label: write-outputs
+#| include: false
+# Closing steps: the register of every number quoted in the text (outputs/_numbers.csv) and the companion workbook
+# (outputs/NCD-Y-03_report_tables.xlsx).
+write_numbers()
+write_workbook()
+```

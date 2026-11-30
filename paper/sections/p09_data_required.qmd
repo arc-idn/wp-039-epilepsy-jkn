@@ -1,0 +1,13 @@
+# Data still required {#sec-data-required}
+
+**Four kinds of data would change what the claims can say about epilepsy care.** Records of dispensed antiseizure medicines would show whether patients who leave the claims after one year remain treated and turn the continuity result into a treatment cascade. Annual membership by province, segment and age from the agency and the national social security council would replace the national constants used to divide the served rates and provide a source for 2024 membership. Seizure descriptions and counts, electroencephalogram results and brain imaging results would describe the diagnostic process and seizure control, both beyond what claims can show. A sample of clinical records for admissions with a status epilepticus code would distinguish true status epilepticus from other seizures coded as status epilepticus.
+
+**Ten gaps are named and not estimated.** @tbl-gaps lists each gap and the missing evidence.
+
+```{r}
+#| label: tbl-gaps
+#| tbl-cap: "Named gaps in the evidence, stated and not estimated"
+t_gaps()
+```
+
+*Note.* Listing the gaps spares later analyses from having to identify the gaps again. *Source:* this study.

@@ -1,0 +1,136 @@
+# Data {#sec-data}
+
+## Source and sample design {#sec-data-source}
+
+**The analysis uses the regular sample of the BPJS Kesehatan Sample Data, a one per cent household sample of JKN members, and every figure is weighted to national projections unless the text says otherwise.** For each year from 2015 to 2024, the data contain one member file, one hospital-claims file (FKRTL) and one primary-care-claims file (FKTP). The regular sample is the sample-data draw with an unbiased time dimension. The regular sample therefore supports annual trends, served rates and comparisons between patients and all members. Field PSTV15 gives the weight for each sample record. Weighted figures describe the population served by the scheme. Where both counts matter, tables show the sample case count alongside the weighted count. The analysis reads the raw files without alteration.
+
+## Cohort and case definition {#sec-data-cohort}
+
+**A patient is a member with at least one claim coded for epilepsy or status epilepticus. The cohort holds `r N$n_cohort$text` patients among `r N$n_members$text` members of the 2024 roster.** A claim qualifies when a diagnosis field contains a listed code. Hospital diagnosis fields are FKL15A, FKL16, FKL17A, FKL18 and SDX, the list of secondary diagnoses. The primary-care diagnosis field is FKP15. Qualifying ICD-10 codes are G40 (epilepsy, all types) and G41 (status epilepticus). Among members with any hospital claim, `r N$n_epi_ref$text` carry an epilepsy diagnosis, including `r N$n_status_pts$text` with a status epilepticus code. A further `r N$n_fktp_pts$text` members reach primary care with an epilepsy diagnosis (@tbl-cohort-flow, @fig-cohort).
+
+```{r}
+#| label: tbl-cohort-flow
+#| tbl-cap: "From the members of the 2024 roster to the analytic cohort"
+t_cohort_flow()
+```
+
+*Note.* Unique members, raw sample counts. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: fig-cohort
+#| fig-cap: !expr 'paste0("**The cohort of ", N$n_cohort$text, " patients with epilepsy sits in a roster of ", N$n_members$text, " members.** Raw sample counts at each step of the construction of the cohort. Companion: @tbl-cohort-flow. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024.")'
+#| fig-width: 8
+#| fig-height: 4.4
+f_cohort()
+```
+
+**The analysis deliberately excludes two adjacent seizure codes. The size of the two groups points to uncertainty at the boundary of the case definition.** The analysis excludes febrile convulsions (R56.0) and convulsions not elsewhere classified (R56.8) from the cohort and reports each code separately. The sample holds `r N$febrile_n$text` patients with a febrile convulsion code and `r N$convuls_n$text` patients with a code for convulsions not elsewhere classified, compared with `r N$n_cohort$text` patients in the cohort (@tbl-excluded, @fig-excluded). The two counts may overlap because a patient can carry both codes. Febrile convulsions in children are not epilepsy, so the exclusion is correct. The group coded as convulsions not elsewhere classified is a third as large as the cohort, and some patients in the group may have epilepsy that was never coded as epilepsy. The claims cannot establish how many.
+
+```{r}
+#| label: tbl-excluded
+#| tbl-cap: "Seizure codes excluded from the epilepsy case definition"
+t_excluded()
+```
+
+*Note.* Unique patients. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: fig-excluded
+#| fig-cap: "**The seizure codes outside the case definition cover as many patients as the cohort.** Raw patients in the epilepsy case definition against the two seizure code groups left out of the definition. The two excluded groups may overlap. Companion: @tbl-excluded. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 3.8
+f_excluded()
+```
+
+**The cohort is the served population. Prevalence cannot be measured from the cohort.** The data capture the subset of patients who reached a facility, received a diagnosis and generated a claim. The claims contain no electroencephalogram or imaging results, so the analysis cannot establish how the diagnosis was reached or whether the diagnosis was confirmed. In the analysis, detection refers only to the appearance of a diagnosis code.
+
+## Definitions and measures {#sec-data-measures}
+
+**Each measure has one definition specifying the denominator and weight.** @tbl-measures lists the measures used in the results.
+
+```{r}
+#| label: tbl-measures
+#| tbl-cap: "Measures, definitions and denominators"
+tab(data.frame(
+  Measure = c("Served patients", "Served rate", "Specialist-seen patients", "Years with a claim", "Seizure type recorded", "Status epilepticus episode", "Emergency flag", "Thirty-day readmission",
+              "Length of stay", "Comorbidity", "Cost", "Representation ratio", "Served rate by segment, crude and age-standardised"),
+  Definition = c(
+    "Unique members with at least one epilepsy claim in the year; weighted by PSTV15.",
+    "Weighted served patients per 100,000 JKN members of the year; the annual membership of the scheme as published by the agency and the national social security council.",
+    "Patients with at least one hospital claim (FKRTL) for epilepsy, counted once over the ten years; the rate divides by the weighted members of the same group.",
+    "The number of calendar years from 2015 to 2024 in which the patient has at least one epilepsy claim at either level of care.",
+    "The diagnostic group of the claim: focal (G40.0 to G40.2), generalised (G40.3 and G40.4), status epilepticus (G41), or other and unspecified epilepsy (G40.5 to G40.9).",
+    "One admission date of one patient with a status epilepticus code on a hospital claim; the inpatient share is the share of episodes with an inpatient claim on that date.",
+    "Share of hospital claims made at the emergency department clinic.",
+    "Among inpatient epilepsy claims with a discharge date, the share followed by a new admission within thirty days of discharge.",
+    "Days between admission and discharge of an inpatient claim.",
+    "Patients with a hospital claim carrying the ICD-10 code of the condition in the admission diagnosis or the secondary diagnoses; a missing field counts as no diagnosis.",
+    "The verified amount (FKL48) paid by BPJS Kesehatan for hospital claims with an amount above zero, weighted by the claim weight.",
+    "Share of a group among served patients divided by the share of the same group among all JKN members of the sample; one means proportionate.",
+    "Weighted served patients of a membership segment per 1,000 weighted members of the segment; the standardised rate applies the age structure of all members in four age groups."),
+  check.names = FALSE))
+```
+
+*Note.* Field names are those of the BPJS Kesehatan Sample Data. *Source:* this study.
+
+## What the data checks found {#sec-data-checks}
+
+**The sample fails to reproduce published national membership or visit volumes, so the weighted levels apply only on the scale of the sample.** An anchor gate compared the sample with published national figures before any estimate in the paper was read. The anchor gate records `r N$n_anchor$text` published values from the national social security council (DJSN) and identifies the workbook, sheet and column for each. The gate assesses `r N$gated_n$text` values against a tolerance fixed before the comparison. The gate holds out `r N$held_n$text` values for computation after the verdict. For context, `r N$nonrepro_n$text` published values are not reproduced because primary-care visits cannot be separated from capitation records in the sample tables. The gate fails because no gated value falls within the band in `r N$fam_fail$text` of the five families. Overall, `r N$gated_ok$text` of the `r N$gated_n$text` gated values fall within the band, and nearly all passing values are provincial shares (@tbl-anchor-summary). No tolerance was widened after the result was seen.
+
+```{r}
+#| label: tbl-anchor-summary
+#| tbl-cap: "Result of the anchor gate by family of published values"
+t_anchor_summary()
+```
+
+*Note.* Gated values only. The band is the relative gap allowed before the comparison. *Source:* DJSN published workbook; BPJS Kesehatan Sample Data, regular sample.
+
+**A test with one altered value shows the gate can reject a value.** The test moved the reproduced value of one gated anchor, West Kalimantan's share of the 2015 membership, to one and a half times the band, taking the anchor from inside to outside the band. The change lowered the passing count from `r N$probe_before$text` to `r N$probe_after$text`. A gate must demonstrate the ability to reject a value.
+
+**The same gate gave the same result for claims of two other diseases analysed in the same sample, so the failure concerns the sample frame across diseases.** The earlier analysis of ear, nose and throat claims and the earlier analysis of prostate claims in the same sample returned `r N$replic_same$text` per-family result on the same published values. The three case definitions share no diagnostic code, and the three cohorts range from `r N$coh_epi$text` to `r N$coh_ent$text` patients. The sample frame is common to all three analyses and accounts for the failure. Absolute national projections from any analysis of the sample therefore differ from the published national series.
+
+**The published shares are closer to the sample shares calculated from weighted members than to the shares calculated from raw record counts.** The published membership shares can be compared with the shares of weighted members or of raw records in the sample. The two sample measures differ widely because household weights vary by more than an order of magnitude. Among the `r N$var_n$text` anchors for provinces and ward classes, `r N$var_w$text` are closer to the weighted shares and `r N$var_r$text` to the shares based on record counts (@fig-variants). The median absolute gap for provincial shares is `r N$var_prov_w$text` per cent with weighting versus `r N$var_prov_r$text` per cent with record counts, and for ward classes the gaps are `r N$var_cls_w$text` versus `r N$var_cls_r$text`. The gate therefore used the correct, weighted shares. The companion table shows both measures for every anchor (@tbl-anchor-variants).
+
+```{r}
+#| label: fig-variants
+#| fig-cap: "**The published shares follow the weighted reading, and the two readings are not close.** Absolute gap between the published share and each reading of the sample, across the share anchors of provinces and ward classes. Companion: @tbl-anchor-variants. Source: DJSN published workbook; BPJS Kesehatan Sample Data, regular sample."
+#| fig-width: 8
+#| fig-height: 5
+f_variants()
+```
+
+**The weighted roster is larger than the published membership in every year, by margins far outside sampling error.** The gap is `r N$gap_mem15$text` in 2015 and settles between `r N$gap_mem_lo$text` and `r N$gap_mem_hi$text` in the three years with a single-year roster (@fig-anchor-member). Both gated anchors fail against the 2% band, with gaps of `r N$gap_mem21$text` in 2021 and `r N$gap_mem23$text` in 2023. The held-out 2022 anchor has a gap of `r N$gap_mem22$text` and would also have failed. The analysis compares membership levels only for single-year rosters. The sample's member-year field labels a period, so a two-year roster cannot provide a year-end count.
+
+```{r}
+#| label: fig-anchor-member
+#| fig-cap: "**The sample roster is larger than the published membership in every year.** Relative gap between the weighted member roster of the sample and the published national membership of DJSN. Dashed lines: the 2% band applied to the two gated years; grey bars are years with a two-year roster and are not scored. Companion: @tbl-anchor-member. Source: DJSN published workbook; BPJS Kesehatan Sample Data, regular sample."
+#| fig-width: 8
+#| fig-height: 5
+f_anchor_member()
+```
+
+**Twenty-nine of the thirty-four provincial shares fall within the 15% band, and the five failures include a transposition of Papua and Papua Barat in the published reference.** Provincial and ward-class comparisons use shares, removing the known roster offset from the comparison (@tbl-anchor-prov). Papua fails at `r N$gap_papua$text` and Papua Barat at `r N$gap_pbarat$text`. The paired gaps are characteristic of a transposition and inconsistent with sampling noise. The published file lists Papua Barat's share of national membership in 2015 as `r N$pbarat_pub_share$text`. The published share implies coverage of `r N$pbarat_cov$text` for a provincial population of `r N$pbarat_pop$text`. The published coverage is impossible, while the sample implies a possible coverage of `r N$pbarat_cov_sample$text` (@tbl-papua). The sample reverses both provinces, and the numbers of the sample are possible. A reader who checks the provincial rates of the paper against the published file would find the two provinces reversed.
+
+```{r}
+#| label: tbl-papua
+#| tbl-cap: "Adjudication of the Papua disagreement against the population of the provinces"
+t_papua()
+```
+
+*Note.* The published share implies a coverage of the provincial population that is impossible for Papua Barat. *Source:* DJSN published workbook; BPJS Kesehatan Sample Data, regular sample; provincial population 2015.
+
+**A second reading of the workbook confirms the transposition in the published reference.** The workbook rows for 2023 give Papua Barat a population of `r N$pb23_pop$text` and membership of `r N$pb23_mem$text`, and Papua a population of `r N$p23_pop$text` and membership of `r N$p23_mem$text`. Papua Barat's membership is almost identical to Papua's population. The earlier analysis of ear, nose and throat claims in the same sample first identified the transposition. The provincial rates use the sample's own denominators, so the published swap does not affect the rates.
+
+**The weighted sample does not reproduce the published distribution by entitlement ward class.** The published 2015 shares are `r N$wc_pub1$text` for class I, `r N$wc_pub2$text` for class II and `r N$wc_pub3$text` for class III, compared with `r N$wc_smp1$text`, `r N$wc_smp2$text` and `r N$wc_smp3$text` in the weighted sample roster (@tbl-anchor-class). Class I is over-represented by `r N$wc_gap1$text` in relative terms and class III under-represented by `r N$wc_gap3$text`, both outside the 5% band, while the held-out class II anchor is `r N$wc_gap2$text`. A sample tilted towards the higher entitlement classes is tilted towards members who pay contributions directly, so each point estimate on the equity gradient is an upper bound on the gradient.
+
+**Weighted visits fall below published volumes while weighted membership exceeds published levels. The visit rate differs more from the published rate than either component differs from its published figure.** Weighted referral outpatient visits fall below the published series in all nine years by `r N$vis_gap_lo$text` to `r N$vis_gap_hi$text`, and the gated anchor for 2015 fails at `r N$vis_gap15$text`. Weighted visits per weighted member lie `r N$rate_gap_lo$text` to `r N$rate_gap_hi$text` below the published national rate across two settings and three years, a span of only `r N$rate_gap_span$text` percentage points (@fig-anchor-rate).
+
+```{r}
+#| label: fig-anchor-rate
+#| fig-cap: "**The visit rate per member fails in the same direction every time.** Gap between the weighted visits per weighted member of the sample and the published national rate per 1,000 members. Dashed lines: the 10% band. Companion: @tbl-anchor-rate and @tbl-anchor-util. Source: DJSN published workbook; BPJS Kesehatan Sample Data, regular sample."
+#| fig-width: 8
+#| fig-height: 5
+f_anchor_rate()
+```
+
+**The anchor gate establishes three rules for interpreting the paper's figures.** First, absolute counts, weighted volumes and rupiah totals are read as orders of magnitude on the scale of the sample. Second, rates per 100,000 members divide a numerator on the scale of the sample by a published denominator and inherit the same displacement, so the rates are valid as comparisons and not as levels. Third, comparisons taken wholly inside the sample carry no displacement: the retention, coding, case fatality and readmission figures are ratios of sample quantities to sample quantities. One denominator has an additional limitation. The published membership series ends in 2023, and the 2024 figure used throughout, `r N$jkn24_txt$text` million members, has no published source. The paper identifies the denominator of the 2024 whole-membership rate as unsourced.

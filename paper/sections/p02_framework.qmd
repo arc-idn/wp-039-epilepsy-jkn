@@ -1,0 +1,43 @@
+# Conceptual framework and hypotheses {#sec-framework}
+
+## The pathway of a person with epilepsy in claims
+
+**Claims record four steps in a patient's epilepsy care pathway. The framework describes what claims should show at each step.** A person with seizures first meets the scheme in primary care. A Puskesmas or primary clinic (*fasilitas kesehatan tingkat pertama*, FKTP) receives a capitation payment and records most diagnoses. A referral then directs the person to a hospital or other referral facility (*fasilitas kesehatan rujukan tingkat lanjut*, FKRTL). The INA-CBG case-based tariff pays for outpatient clinics, emergency care and admissions. Outcomes appear over the years as further claims, readmissions, deaths in hospital and cost. @fig-framework shows the steps, the hypotheses from @tbl-hypotheses for each step and the part of the disease absent from claims.
+
+```{r}
+#| label: fig-framework
+#| fig-cap: "**The pathway of care for epilepsy in JKN: four steps are recorded in claims and the rest is not.** Conceptual diagram, not an estimated model. Upper row: the steps of the pathway with the hypotheses of @tbl-hypotheses that concern the step. Middle row: what the claims record at the step. Dashed box: what no claim records. Source: this study."
+#| fig-width: 8
+#| fig-height: 4.6
+f_framework()
+```
+
+## Hypotheses
+
+**Seven hypotheses state what claims should show if epilepsy care works as clinical guidelines intend.** The hypotheses were written after earlier descriptions of the same data and are tested only by descriptive analysis. The paper does not claim prior registration of the hypotheses. The Discussion assesses each hypothesis in light of the evidence (@sec-discussion-hyp).
+
+```{r}
+#| label: tbl-hypotheses
+#| tbl-cap: "Hypotheses, the expectation in claims and the evidence the claims cannot supply"
+tab(data.frame(
+  Hypothesis = c("H1 Served population", "H2 Reach of the scheme", "H3 Coding and the first tier", "H4 Continuity", "H5 Status epilepticus and recording", "H6 Cost", "H7 Inequality and age"),
+  Expectation = c(
+    "The number served rises faster than the membership, and the pandemic dip is shallow because epilepsy care cannot be deferred.",
+    "The served rate across provinces follows the reach of the scheme more than the occurrence of epilepsy, so the provincial pattern resembles the pattern for other diseases in the same sample, and children are over-represented.",
+    "Most diagnoses are recorded without a seizure type at both levels of care, hospital contact is more common than primary-care contact, and the recorded referral is incomplete.",
+    "Most patients are seen in one year only, more than the end of the observation window explains, and the patients who stay are seen at a regular rhythm.",
+    "Status epilepticus is lethal in hospital, and the emergency flag, the inpatient share and the cost per episode change with coding practice more than with the disease.",
+    "Outpatient volume is most of the claims, inpatient care is most of the spending, and spending is concentrated in few patients.",
+    "Because epilepsy occurs at every age, standardising for age changes the gradient between membership segments little, and the subsidised segments are served least."),
+  `Evidence missing from claims` = c(
+    "People with seizures who do not seek care, and people outside the scheme.",
+    "Age of every member by province and year, and the population at risk in each province.",
+    "Seizure descriptions and the reason a type was not recorded; referrals at facilities that do not record the referral number.",
+    "Antiseizure medicines dispensed, seizure counts, and the reason a patient does not return.",
+    "Clinical records that separate true status epilepticus from other seizures coded as status epilepticus.",
+    "Costs paid by patients, indirect costs and the cost of medicines in primary care.",
+    "Household wealth: the membership segment is the only proxy."),
+  check.names = FALSE))
+```
+
+*Note.* @sec-discussion-hyp discusses the hypotheses. *Source:* this study.

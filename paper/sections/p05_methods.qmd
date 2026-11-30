@@ -1,0 +1,31 @@
+# Methods {#sec-methods}
+
+## Units, weights and denominators {#sec-methods-units}
+
+**The unit of analysis is the patient, counted once in a year or once in the ten years, and every count is weighted.** A patient is a member with a qualifying claim (@sec-data-cohort). Annual counts of served patients include each patient once per year. Counts by province, island and membership segment include each patient once over the ten years. Each count is divided by the weighted roster of the same group, so the group rates are cumulative and cannot be compared with the annual national rate. The paper compares group rates only with each other. The primary-care series counts contacts, not patients. No share of the cohort is calculated from contacts.
+
+**JKN membership provides the denominator for the rates.** The whole-membership denominator is the published JKN membership of the year for national rates and the weighted members of the group for group rates. The rates measure how many JKN members are served. The rates cannot establish how many people have epilepsy. The 2024 membership has no published source (@sec-data-checks). The analysis uses members' age structure once, to standardise rates for membership segments (@sec-methods-equity).
+
+## Outcomes {#sec-methods-outcomes}
+
+**The outcomes follow the research questions.** The served rate and patients at the first observed contact describe size and trend. The diagnostic group, route into care, recorded primary-care referral and type of referring facility describe profile and pathway. The number of years with a claim, primary-care contacts per patient-year and interval between consecutive hospital contacts describe continuity. A status epilepticus episode is one admission date of one patient with a status code on a hospital claim. Case fatality is the share of inpatient claims with death as the discharge status. Thirty-day readmission is the share of inpatient epilepsy claims with a discharge date that are followed by a new admission within thirty days. Length of stay measures days from admission to discharge. Crude ten-year mortality is the share of cohort patients with a year of death in the member file. The analysis counts comorbidity for eight conditions. Five of the eight conditions (stroke, hypertension, diabetes, mental disorder and ischaemic heart disease) enter the count of conditions per patient. For comorbidity counts, a missing diagnosis field is treated as no diagnosis.
+
+## Cost on the verified amount {#sec-methods-cost}
+
+**Every rupiah figure is the verified amount (FKL48), the amount that BPJS Kesehatan verified, and not the amount claimed by the hospital (FKL47).** The cost tables include claims only if the verified amount is above zero. The tables use raw hospital claims from the `r N$n_hosp$text` patients with a hospital claim. The initial calculation using the claimed amount reproduced the earlier cost tables from the same data exactly. The analysis uses the verified amount only after the check (Appendix A.2). Spending is projected using claim weights and interpreted as an order of magnitude on the scale of the sample. The paper compares nominal amounts across years and identifies where an approximate price adjustment applies. The adjustment assumes a general price level about a quarter higher in 2024 than in 2015. No source for the assumption is available.
+
+## Measures of inequality {#sec-methods-equity}
+
+**The analysis compares crude and age-standardised served rates across membership segments to describe inequality.** The standardised rate applies the age structure of all members in four age groups to each segment's age-specific served rate. The representation ratio divides a group's share among patients by the group's share among all members. The analysis also reports the rate of patients seen at referral level in each segment. The segments are the salaried segment (PPU), the self-paying informal segment (PBPU), non-workers, and the segments subsidised by the national budget (PBI APBN) and by local government budgets (PBI APBD). The paper does not compute a concentration index.
+
+## Inference and assumptions {#sec-methods-inference}
+
+**The descriptive analysis reports no intervals, tests or standard errors.** The design identifies no effect. Statements about groups served less describe differences in recorded contact. The data cannot separate disease, access, diagnosis, coding and claim completeness. Each comparison rests on the size of the difference and the raw denominator shown beside the number. The sample is a one per cent household draw. With raw counts in the low tens, the analysis uses cell values only for ordering. @tbl-reading explains how each type of figure can be interpreted.
+
+```{r}
+#| label: tbl-reading
+#| tbl-cap: "What each class of number in the paper can bear"
+t_reading()
+```
+
+*Note.* The anchor gate of @sec-data-checks fixes the first three rows. *Source:* this study.

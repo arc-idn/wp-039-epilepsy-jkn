@@ -1,0 +1,432 @@
+{
+"paper": 39,
+"figures": 35,
+"figure_edits": {
+"25": [
+[
+"oke: none; fill: #FFFFFF;' />\n<polyline points='",
+"118.75,52.51 170.74,117.47 222.73,139.35 274.72,",
+"",
+128
+],
+[
+".24; stroke: #1E3A5F; stroke-linecap: butt;' />\n",
+"<circle cx='118.75' cy='52.51' r='2.73' style='s",
+"",
+1024
+],
+[
+"stroke-width: 0.77; stroke: #1E3A5F; fill: #1E3A5F;' />\n<circle cx='534.67' cy='137.28' r='2.73' style='stroke-width: 0.77; stroke: #1E3A5F; fill: #1E3A5F;' />\n",
+"</g>\n<g clip-path='url(#cpMC4wMHw1NzYuMDB8MC4wMHwzMzEuMjA=)'>\n<polyline points='43.36,259.37 43.36,5.98 ' style='stroke-width: 0.75; stroke-linecap: square;' />",
+"",
+4096
+],
+[
+" 0.77; stroke: #1E3A5F; fill: #1E3A5F;' />\n<rect x='225.03' y='309.05' width='23.04' height='10.20' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />\n",
+"<text x='254.05' y='301.91' style='font-size: 11.00px; font-family: \"Arial\";' textLength='105.28px' lengthAdjust='spacingAndGlyphs'>Managed as inpatient</text>\n",
+"",
+512
+],
+[
+"='spacingAndGlyphs'>Managed as inpatient</text>\n",
+"</g>\n</g>\n</svg>\n",
+"",
+512
+]
+],
+"31": [
+[
+"ct x='266.79' y='42.12' width='102.22' height='20.24' style='stroke-width: 0.97; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #2D5A9E;' />\n",
+"<rect x='266.79' y='99.95' width='35.81' height='20.24' style='stroke-width: 0.97; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #2D5A9E;' /",
+"",
+512
+],
+[
+"ASI MEKANIKAL LONG TERM TANPA TRAKEOSTOM</text>\n",
+"<text x='262.31' y='55.46' text-anchor='end' sty",
+"",
+512
+],
+[
+".98 ' style='stroke-width: 0.64; stroke-linecap: butt;' />\n<polyline points='264.30,110.07 266.79,110.07 ' style='stroke-width: 0.64; stroke-linecap: butt;' />\n",
+"<polyline points='264.30,52.24 266.79,52.24 ' style='stroke-width: 0.64; stroke-linecap: butt;' />\n<polyline points='264.30,23.33 266.79,23.33 ' style='stroke-w",
+"",
+256
+]
+]
+},
+"text_edits": [
+[
+"\"quarto-xref\">Figure 19</a>). Public facilities ",
+"% of weighted hospital claims, compared with 41.",
+"and facilities of other ownership account for 58.9",
+128
+],
+[
+"eveal a hidden count by subtraction as withheld.",
+"</figcaption>\n<div aria-describedby=\"tbl-ownersh",
+" Claims at facilities of other ownership, fewer than 10, are counted with public facilities.\n",
+128
+],
+[
+"lass=\"odd\">\n<td style=\"text-align: left;\">Public",
+"</td>\n</tr>\n<tr class=\"even\">\n<td style=\"text-al",
+" or other</td>\n<td style=\"text-align: right;\">68,770</td>\n<td style=\"text-align: right;\">5,171,990</td>\n<td style=\"text-align: right;\">58.9",
+512
+],
+[
+"4</td>\n<td style=\"text-align: right;\">41.1</td>\n",
+"</tr>\n</tbody>\n</table>\n</div>\n</div>\n</figure>\n",
+"",
+512
+],
+[
+"t-align: right;\">25</td>\n<td style=\"text-align: right;\">0.0</td>\n</tr>\n<tr class=\"odd\">\n<td style=\"text-align: left;\">Other</td>\n<td style=\"text-align: right;\">",
+"</td>\n</tr>\n<tr class=\"even\">\n<td style=\"text-align: left;\">Government</td>\n<td style=\"text-align: right;\">&lt;10</td>\n<td style=\"text-align: right;\">n&lt;10</t",
+"withheld</td>\n<td style=\"text-align: right;\">withheld",
+128
+],
+[
+"\">\nTable 20. Status epilepticus episodes by year",
+"\n</figcaption>\n<div aria-describedby=\"tbl-status",
+". Counts under 10 are shown as &lt;10 and values derived from them as n&lt;10; a further cell is withheld where it would reveal one.",
+128
+],
+[
+"ol style=\"width: 17%\">\n<col style=\"width: 12%\">\n",
+"<col style=\"width: 24%\">\n</colgroup>\n<thead>\n<tr",
+"",
+128
+],
+[
+"th style=\"text-align: right;\">Raw patients</th>\n",
+"<th style=\"text-align: right;\">Managed as inpati",
+"",
+128
+],
+[
+" right;\">53</td>\n<td style=\"text-align: right;\">",
+"</tr>\n<tr class=\"even\">\n<td style=\"text-align: r",
+"n&lt;10</td>\n",
+128
+],
+[
+"703</td>\n<td style=\"text-align: right;\">64</td>\n",
+"<td style=\"text-align: right;\">84.8</td>\n</tr>\n<",
+"",
+128
+],
+[
+"35</td>\n<td style=\"text-align: right;\">110</td>\n",
+"<td style=\"text-align: right;\">56.6</td>\n</tr>\n<",
+"",
+128
+],
+[
+"84</td>\n<td style=\"text-align: right;\">125</td>\n",
+"<td style=\"text-align: right;\">47.1</td>\n</tr>\n<",
+"",
+128
+],
+[
+"65</td>\n<td style=\"text-align: right;\">147</td>\n",
+"<td style=\"text-align: right;\">45.0</td>\n</tr>\n<",
+"",
+128
+],
+[
+"89</td>\n<td style=\"text-align: right;\">121</td>\n",
+"<td style=\"text-align: right;\">44.2</td>\n</tr>\n<",
+"",
+128
+],
+[
+"80</td>\n<td style=\"text-align: right;\">119</td>\n",
+"<td style=\"text-align: right;\">44.9</td>\n</tr>\n<",
+"",
+128
+],
+[
+"57</td>\n<td style=\"text-align: right;\">160</td>\n",
+"<td style=\"text-align: right;\">48.0</td>\n</tr>\n<",
+"",
+128
+],
+[
+"61</td>\n<td style=\"text-align: right;\">189</td>\n",
+"<td style=\"text-align: right;\">49.3</td>\n</tr>\n<",
+"",
+128
+],
+[
+"26</td>\n<td style=\"text-align: right;\">225</td>\n",
+"<td style=\"text-align: right;\">48.0</td>\n</tr>\n<",
+"",
+128
+],
+[
+"e a recorded emergency department arrival, with ",
+" (<a href=\"#tbl-status-ed\" class=\"quarto-xref\">T",
+"an annual share below 5% in every year",
+128
+],
+[
+"he inpatient share of status episodes fell from ",
+" to 48.0% in 2024. A halving of the admitted sha",
+"84.8% in 2016",
+128
+],
+[
+"tted share of status epilepticus episodes halves",
+". Status epilepticus episodes: share managed as ",
+"",
+128
+],
+[
+"epilepticus episodes: share managed as inpatient",
+". Companion: Table 20. Source: BPJS Kesehatan Sa",
+", by year, from 2016. The share is read as a coding artefact and not as a clinical fact",
+256
+],
+[
+"tted share of status epilepticus episodes halves",
+".</strong> Status epilepticus episodes: share ma",
+"",
+128
+],
+[
+"epilepticus episodes: share managed as inpatient",
+". Companion: <a href=\"#tbl-status-year\" class=\"q",
+", by year, from 2016. The share is read as a coding artefact and not as a clinical fact",
+256
+],
+[
+"care is the largest block at 1,997 billion from ",
+" claims, outpatient care 1,763 billion from 109,",
+"about 4,800",
+128
+],
+[
+"accounts for three of the fifteen largest groups",
+" (<a href=\"#tbl-cbg\" class=\"quarto-xref\">Table 2",
+"; the two groups with 10 or more claims carry IDR 224 billion from 39 claims, with mean claims of IDR 61,205,320 and IDR 81,205,324",
+256
+],
+[
+"a group of minor chronic disease leads.</strong>",
+" Weighted spending of the twelve largest case-mi",
+" A group with fewer than 10 claims is not drawn.",
+128
+],
+[
+"odes. The admitted share of episodes falls from ",
+" and the median cost per episode falls by a fact",
+"84.8% in 2016 to 48.0% in 2024,",
+128
+],
+[
+"ear, nose and throat disease. Public facilities ",
+"% of weighted hospital claims for epilepsy, comp",
+"and facilities of other ownership account for 58.9",
+128
+],
+[
+"xref\">Figure 14</a>: served rate by island group",
+"\n</figcaption>\n<div aria-describedby=\"tbl-island",
+". One province code outside the province list, with fewer than 10 patients, is not shown.",
+128
+],
+[
+">\n<td style=\"text-align: right;\">100</td>\n</tr>\n",
+"</tbody>\n</table>\n</div>\n</div>\n</figure>\n</div>",
+"",
+512
+],
+[
+"\">Figure 15</a>: served rate by province, ranked",
+"\n</figcaption>\n<div aria-describedby=\"tbl-prov-r",
+". One province code outside the province list, with fewer than 10 patients, is not shown.",
+128
+],
+[
+"067</td>\n<td style=\"text-align: right;\">70</td>\n",
+"</tr>\n</tbody>\n</table>\n</div>\n</div>\n</figure>\n",
+"",
+512
+],
+[
+"nts in the district</th>\n</tr>\n</thead>\n<tbody>\n",
+"<tr class=\"even\">\n<td style=\"text-align: left;\">",
+"",
+256
+],
+[
+"8</a>: spending by year, verified amount (FKL48)",
+"\n</figcaption>\n<div aria-describedby=\"tbl-cost-y",
+". Counts under 10 are shown as &lt;10 and values derived from them as n&lt;10; a further cell is withheld where it would reveal one.",
+128
+],
+[
+"iped small\">\n<colgroup>\n<col style=\"width: 3%\">\n",
+"<col style=\"width: 24%\">\n<col style=\"width: 20%\"",
+"",
+128
+],
+[
+"ader\">\n<th style=\"text-align: right;\">Year</th>\n",
+"<th style=\"text-align: right;\">Total spend (IDR ",
+"",
+128
+],
+[
+"\"odd\">\n<td style=\"text-align: right;\">2015</td>\n",
+"<td style=\"text-align: right;\">193.7</td>\n<td st",
+"",
+128
+],
+[
+"even\">\n<td style=\"text-align: right;\">2016</td>\n",
+"<td style=\"text-align: right;\">244.9</td>\n<td st",
+"",
+128
+],
+[
+"\"odd\">\n<td style=\"text-align: right;\">2017</td>\n",
+"<td style=\"text-align: right;\">397.6</td>\n<td st",
+"",
+128
+],
+[
+"even\">\n<td style=\"text-align: right;\">2018</td>\n",
+"<td style=\"text-align: right;\">395.0</td>\n<td st",
+"",
+128
+],
+[
+"\"odd\">\n<td style=\"text-align: right;\">2019</td>\n",
+"<td style=\"text-align: right;\">440.6</td>\n<td st",
+"",
+128
+],
+[
+"even\">\n<td style=\"text-align: right;\">2020</td>\n",
+"<td style=\"text-align: right;\">349.6</td>\n<td st",
+"",
+128
+],
+[
+"\"odd\">\n<td style=\"text-align: right;\">2021</td>\n",
+"<td style=\"text-align: right;\">435.5</td>\n<td st",
+"",
+128
+],
+[
+"even\">\n<td style=\"text-align: right;\">2022</td>\n",
+"<td style=\"text-align: right;\">457.8</td>\n<td st",
+"",
+128
+],
+[
+"\"odd\">\n<td style=\"text-align: right;\">2023</td>\n",
+"<td style=\"text-align: right;\">647.7</td>\n<td st",
+"",
+128
+],
+[
+"even\">\n<td style=\"text-align: right;\">2024</td>\n",
+"<td style=\"text-align: right;\">846.8</td>\n<td st",
+"",
+128
+],
+[
+">: spending by category, verified amount (FKL48)",
+"\n</figcaption>\n<div aria-describedby=\"tbl-cost-s",
+". Counts under 10 are shown as &lt;10 and values derived from them as n&lt;10; a further cell is withheld where it would reveal one.",
+128
+],
+[
+"non-status)</td>\n<td style=\"text-align: right;\">",
+"</td>\n<td style=\"text-align: right;\">1,997.09</t",
+"withheld",
+128
+],
+[
+"\nTable 62. Claimed and verified spending by year",
+"\n</figcaption>\n<div aria-describedby=\"tbl-cost-v",
+". Counts under 10 are shown as &lt;10 and values derived from them as n&lt;10; a further cell is withheld where it would reveal one.",
+128
+],
+[
+"col style=\"width: 3%\">\n<col style=\"width: 17%\">\n",
+"<col style=\"width: 20%\">\n<col style=\"width: 20%\"",
+"",
+128
+],
+[
+"lign: right;\">Claims with a claimed amount</th>\n",
+"<th style=\"text-align: right;\">Claimed spend (ID",
+"",
+256
+],
+[
+"</td>\n<td style=\"text-align: right;\">3,653</td>\n",
+"<td style=\"text-align: right;\">193.7</td>\n<td st",
+"",
+128
+],
+[
+"193.7</td>\n<td style=\"text-align: right;\">193.7</td>\n<td style=\"text-align: right;\">100.0</td>\n</tr>\n<tr class=\"even\">\n<td style=\"text-align: right;\">2016</td>\n",
+"<td style=\"text-align: right;\">4,809</td>\n<td style=\"text-align: right;\">244.9</td>\n<td style=\"text-align: right;\">244.9</td>\n<td style=\"text-align: right;\">100",
+"",
+128
+],
+[
+"</td>\n<td style=\"text-align: right;\">8,167</td>\n",
+"<td style=\"text-align: right;\">397.6</td>\n<td st",
+"",
+128
+],
+[
+"/td>\n<td style=\"text-align: right;\">10,590</td>\n",
+"<td style=\"text-align: right;\">395.1</td>\n<td st",
+"",
+128
+],
+[
+">395.1</td>\n<td style=\"text-align: right;\">395.0</td>\n<td style=\"text-align: right;\">100.0</td>\n</tr>\n<tr class=\"odd\">\n<td style=\"text-align: right;\">2019</td>\n",
+"<td style=\"text-align: right;\">11,573</td>\n<td style=\"text-align: right;\">440.8</td>\n<td style=\"text-align: right;\">440.6</td>\n<td style=\"text-align: right;\">10",
+"",
+128
+],
+[
+"/td>\n<td style=\"text-align: right;\">10,761</td>\n",
+"<td style=\"text-align: right;\">349.6</td>\n<td st",
+"",
+128
+],
+[
+">349.6</td>\n<td style=\"text-align: right;\">349.6</td>\n<td style=\"text-align: right;\">100.0</td>\n</tr>\n<tr class=\"odd\">\n<td style=\"text-align: right;\">2021</td>\n",
+"<td style=\"text-align: right;\">12,415</td>\n<td style=\"text-align: right;\">435.5</td>\n<td style=\"text-align: right;\">435.5</td>\n<td style=\"text-align: right;\">10",
+"",
+128
+],
+[
+"/td>\n<td style=\"text-align: right;\">15,117</td>\n",
+"<td style=\"text-align: right;\">457.8</td>\n<td st",
+"",
+128
+],
+[
+"/td>\n<td style=\"text-align: right;\">18,229</td>\n",
+"<td style=\"text-align: right;\">650.7</td>\n<td st",
+"",
+128
+],
+[
+">650.7</td>\n<td style=\"text-align: right;\">647.7</td>\n<td style=\"text-align: right;\">99.5</td>\n</tr>\n<tr class=\"even\">\n<td style=\"text-align: right;\">2024</td>\n",
+"<td style=\"text-align: right;\">21,279</td>\n<td style=\"text-align: right;\">846.8</td>\n<td style=\"text-align: right;\">846.8</td>\n<td style=\"text-align: right;\">10",
+"",
+128
+]
+]
+}

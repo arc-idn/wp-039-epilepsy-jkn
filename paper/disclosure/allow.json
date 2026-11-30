@@ -1,0 +1,60 @@
+{
+ "tree": [
+  [
+   "paper/sections/p08_discussion.qmd",
+   "two hospital contacts",
+   "reviewed 29 Nov 2026: a proportion, category label, definition or method text, not a count of people"
+  ],
+  [
+   "paper/sections/p11_answers.qmd",
+   "five segments stays",
+   "reviewed 29 Nov 2026: a proportion, category label, definition or method text, not a count of people"
+  ],
+  [
+   "paper/sections/p11_answers.qmd",
+   "four patients",
+   "reviewed 29 Nov 2026: a proportion, category label, definition or method text, not a count of people"
+  ],
+  [
+   "code/R/06_numbers.R",
+   "The two largest case",
+   "stop() message 'The two largest case-mix groups changed', a rank of groups, not a count"
+  ],
+  [
+   "code/R/sql_engine/01_engine_epilepsy.R",
+   "2 was",
+   "code comment: 'the 15.3 per cent of edition 2 was in part that artefact', an edition number, not a count"
+  ],
+  [
+   "paper/sections/s_codemap.qmd",
+   "one of the 65 aggregates",
+   "'reproduced every one of the 65 aggregates', a count of aggregate tables, not people"
+  ]
+ ],
+ "render": [
+  [
+   "text",
+   "two hospital contacts",
+   "acts is computed only for patients with",
+   "reviewed 29 Nov 2026: proportion, category, definition or edition number, not a count of people"
+  ],
+  [
+   "text",
+   "four patients",
+   "Three in",
+   "reviewed 29 Nov 2026: proportion, category, definition or edition number, not a count of people"
+  ],
+  [
+   "text",
+   "five segments stays",
+   "andardising for age. The ranking of the",
+   "reviewed 29 Nov 2026: proportion, category, definition or edition number, not a count of people"
+  ],
+  [
+   "text",
+   "one of the 65 aggregates",
+   "n 5 September 2026 and reproduced every",
+   "reviewed 29 Nov 2026: proportion, category, definition or edition number, not a count of people"
+  ]
+ ]
+}

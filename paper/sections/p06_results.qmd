@@ -1,0 +1,555 @@
+# Results {#sec-results}
+
+## RQ1: How many people does JKN serve, and how has the number changed? {#sec-results-rq1}
+
+### Patients served per year {#sec-rq1-trend}
+
+**The weighted number of patients served for epilepsy rose from `r N$w15$text` in 2015 to `r N$w24$text` in 2024, while the served rate rose from `r N$rate15$text` to `r N$rate24$text` per 100,000 members.** Patient numbers grew `r N$w_fold$text`-fold, while scheme membership grew `r N$mem_fold$text`-fold, so the served rate grew `r N$rate_fold$text`-fold (@fig-prev-year). The rate reached `r N$rate18$text` per 100,000 in 2018, stayed between `r N$rate_plat_lo$text` and `r N$rate_plat_hi$text` from 2019 to 2022, then rose to `r N$rate24$text` in 2024. The 2024 rate uses a membership figure with no published source (@sec-data-checks), so year-to-year comparisons are supported, but the rate level is not.
+
+```{r}
+#| label: fig-prev-year
+#| fig-cap: !expr 'paste0("**The served rate rose by ", N$rate_rise$text, " over the decade, with a flat middle and a late acceleration.** Members with at least one epilepsy contact per 100,000 JKN members. The denominator of 2024 has no published source. Companion: @tbl-prev-year. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15 (national projection).")'
+#| fig-width: 8
+#| fig-height: 5
+f_prev_year()
+```
+
+**The pandemic lowered the served rate by `r N$pand_drop$text`, from `r N$rate19$text` per 100,000 members in 2019 to `r N$rate20$text` in 2020; the rate passed the 2019 level again in 2022.** The served rate fell less than the `r N$ent_pand$text` decline reported in the earlier analysis of ear, nose and throat claims in the same sample and years (@sec-discussion-compare). During a pandemic, claims may vary more with how readily care can be deferred than with disease severity. A seizure disorder is less deferrable than a consultation for an ear complaint.
+
+**The served rate is far below the prevalence expected in the population, and the gap is stated and not estimated.** In 2024, the served rate was `r N$rate24$text` per 100,000 members, about one seventh of the point prevalence of active epilepsy reported in a meta-analysis (`r N$bench_fiest$text` per 100,000 people) [@fiest2017]. Population studies reported median prevalence from `r N$bench_lo$text` to `r N$bench_hi$text` per 100,000 people across settings [@ngugi2010]. The served rate is per member, whereas prevalence is per person, so the comparison is one of orders of magnitude. The claims cannot estimate how many people are absent, and the gap is consistent with the treatment gap reported for middle-income countries [@meyer2010].
+
+```{r}
+#| label: fig-incidence
+#| fig-cap: !expr 'paste0("**In 2024, ", N$new_share24$text, " of the patients seen were at their first observed contact, so the pool of patients does not build up.** Served patients and patients at their first observed contact per 100,000 members, by year. Companion: @tbl-incidence. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-width: 8
+#| fig-height: 4.6
+f_incidence()
+```
+
+**A large share of patients seen in any year appears in the data for the first time, so growth reflects new patient entry more than accumulation of the same patients.** New patients are members whose first observed contact within the window falls in the year counted. In 2024, the weighted number of new patients was `r N$new24$text`, compared with `r N$w24$text` patients served; new patients made up `r N$new_share24$text` of the annual cohort, compared with `r N$new_share16$text` in 2016 (@fig-incidence). A system retaining patients with a condition that lasts for years would build a large pool of previously seen patients. The new-patient line would sit far below the line for all patients served. Both lines stay close throughout the decade. The series cannot distinguish a true first presentation from a first appearance in a sample beginning in 2015.
+
+**The closed cohort observed across the whole period is too small to determine whether the trend reflects accrual, and the result is negative.** The stable cohort comprises `r N$n_stable$text` patients whose first claim falls in 2015 or 2016 and whose last claim falls in 2023 or 2024. Annual counts in the stable cohort range from `r N$stable_lo$text` to `r N$stable_hi$text` raw patients (@tbl-stable). The table shows why such small counts cannot support a national trend.
+
+```{r}
+#| label: tbl-stable
+#| tbl-cap: !expr 'paste0("Served patients in the stable cohort of ", N$n_stable$text, " patients, by year")'
+t_stable()
+```
+
+*Note.* Patients with a first claim in 2015 or 2016 and a last claim in 2023 or 2024. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+## RQ2: Who are the patients, and where are the patients? {#sec-results-rq2}
+
+### Diagnostic composition {#sec-rq2-composition}
+
+**Three patients in four carry a code for other or unspecified epilepsy, so the claims record a seizure type for only a quarter of the cohort.** Other and unspecified epilepsy (G40.5 to G40.9) accounts for `r N$strata_unspec$text` of served patients, compared with focal epilepsy at `r N$strata_focal$text`, status epilepticus at `r N$strata_status$text` and generalised epilepsy at `r N$strata_gen$text` (@fig-strata). Focal and generalised onset are the first branches in the International League Against Epilepsy classification of seizure types [@fisher2017]. Claims recording epilepsy without a type cannot be audited for medicine choice. The diagnostic-group series tells more about epilepsy coding than about the occurrence of epilepsy.
+
+```{r}
+#| label: fig-strata
+#| fig-cap: !expr 'paste0("**Three patients in four carry a code for other or unspecified epilepsy.** Share of the served population by diagnostic group, weighted, 2015 to 2024 pooled. Companion: @tbl-strata. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-width: 8
+#| fig-height: 4.2
+f_strata()
+```
+
+**The unspecified code is the main code at both levels of care and does not become less common as volume grows.** The unspecified code appears in `r N$fktp_unspec$text` of weighted primary-care contacts, compared with `r N$hosp_unspec$text` of patients with a hospital claim. The units differ, and both shares are high. From 2015 to 2024, the weighted number of patients with an unspecified code grew `r N$unspec_fold$text`-fold, compared with `r N$focal_fold$text`-fold for focal epilepsy and `r N$gen_fold$text`-fold for generalised epilepsy (@fig-subtype). Coding does not become more specific as patient numbers grow.
+
+```{r}
+#| label: fig-subtype
+#| fig-cap: "**The unspecified group grows fastest, so coding does not improve with volume.** Weighted served patients by diagnostic group, thousands. Companion: @tbl-subtype. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 5
+f_subtype()
+```
+
+### Age and sex {#sec-rq2-age}
+
+**Epilepsy in the claims affects every age group: one patient in three is a child, half are aged 18 to 59 years, and one in six is aged 60 years or older.** Children under 18 years account for `r N$peds_pct$text` of the cohort and `r N$peds_gen$text` of members, adults aged 18 to 59 years for `r N$mid_pct$text` of the cohort, and people aged 60 years and over for `r N$age60_pat$text` of the cohort and `r N$age60_gen$text` of members (@fig-agestruct, @tbl-table1). Children are `r N$ri_child$text` times over-represented against the membership (@sec-rq2-segments). Men make up `r N$male_pat$text` of the cohort and `r N$male_gen$text` of members, a small difference consistent with a condition with no strong gradient by sex.
+
+```{r}
+#| label: fig-agestruct
+#| fig-cap: !expr 'paste0("**One patient in three is a child, half are working-age adults and one in six is aged 60 years or older.** Age structure of the served population, weighted, 2015 to 2024 pooled. Companion: @tbl-peds. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-width: 8
+#| fig-height: 4.2
+f_agestruct()
+```
+
+**The paediatric share falls over the decade, but the number of children does not fall.** The paediatric share fell from `r N$peds15$text` in 2015 to `r N$peds24$text` in 2024 (@fig-peds). The weighted number of children rose from `r N$peds_n15$text` to `r N$peds_n24$text`, a `r N$peds_fold$text`-fold rise, while the count of patients aged 18 years and over rose `r N$adult_fold$text`-fold. The share alone suggests fewer children were served, but the counts show more.
+
+```{r}
+#| label: fig-peds
+#| fig-cap: "**The share of children falls, although the number of children rises.** Share of served epilepsy patients aged under 18 years, weighted, by year. Companion: @tbl-peds-year. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 4.4
+f_peds()
+```
+
+### Membership segments {#sec-rq2-segments}
+
+**The served population differs from the membership by age and membership segment, a pattern the disease does not explain.** Self-paying informal members represent `r N$pbpu_pat$text` of patients and `r N$pbpu_gen$text` of members, a representation ratio of `r N$ri_pbpu$text`, while the nationally subsidised segment represents `r N$apbn_pat$text` of patients and `r N$apbn_gen$text` of members (@tbl-table1, with denominators in @tbl-table1n; @fig-repr). People aged 18 to 39 years are under-represented, with a representation ratio of `r N$ri_1839$text`.
+
+```{r}
+#| label: tbl-table1
+#| tbl-cap: "Characteristics of the served population against all JKN members"
+t_table1()
+```
+
+*Note.* Column per cent, weighted. Primary care and referral are the two routes of entry; overall is the union. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+```{r}
+#| label: tbl-table1n
+#| tbl-cap: "Denominators behind the characteristics of the served population"
+t_table1n()
+```
+
+```{r}
+#| label: fig-repr
+#| fig-cap: "**Children and self-paying members are over-represented, and the subsidised segments are not.** Representation ratio: share of served epilepsy patients divided by share of JKN members; one means proportionate. Companion: @tbl-repr. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 6
+f_repr()
+```
+
+### Island and province {#sec-rq2-geography}
+
+**The served rate is similar in five of the six island groups and falls to a third of the five groups' level in Maluku-Papua.** The served rate ranges from `r N$isl_lo_other$text` per 100,000 members in Sulawesi to `r N$isl_bali$text` in Bali-Nusa Tenggara, with Java at `r N$isl_java$text`, while Maluku-Papua stands at `r N$isl_mp$text`, less than half the next lowest group (@fig-island-rate). Java has `r N$java_pat$text` of patients and `r N$java_gen$text` of members, a representation ratio of `r N$ri_java$text`. Island inequality therefore centres on Maluku-Papua, while the other five groups, including Java, form a band.
+
+```{r}
+#| label: fig-island-rate
+#| fig-cap: "**Maluku-Papua is served at about a third of the rate of Java and Bali-Nusa Tenggara.** Served epilepsy patients per 100,000 members of the same island group, pooled 2015 to 2024. Companion: @tbl-island-rate. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 4.4
+f_island_rate()
+```
+
+**The served rate is `r N$prov_ratio$text` times higher in `r N$prov_hi_name$text` than in `r N$prov_lo_name$text`, and the specialist rate follows the same order.** The served rate is `r N$prov_hi$text` patients per 100,000 members in `r N$prov_hi_name$text`, compared with `r N$prov_lo$text` in `r N$prov_lo_name$text` (@fig-prov-rate). At referral level, patient rates range from `r N$spec_hi$text` per 100,000 members in `r N$spec_hi_name$text` to `r N$spec_lo$text` in `r N$spec_lo_name$text` (@fig-spec-prov). The provincial ordering matches the earlier analyses of ear, nose and throat claims and of prostate claims in the same sample (@sec-discussion-compare).
+
+```{r}
+#| label: fig-prov-rate
+#| fig-cap: !expr 'paste0("**", N$prov_hi_name$text, " is served at ", N$prov_ratio_words$text, " times the rate of ", N$prov_lo_name$text, ".** Served epilepsy patients per 100,000 members of the same province, pooled 2015 to 2024. Companion: @tbl-prov-rate. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-width: 8
+#| fig-height: 8
+f_prov_rate()
+```
+
+```{r}
+#| label: fig-spec-prov
+#| fig-cap: "**Specialist reach follows the same provincial ordering as overall contact.** Epilepsy patients seen at referral level per 100,000 members of the same province, pooled 2015 to 2024. Companion: @tbl-spec-prov. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 7
+f_spec_prov()
+```
+
+**Travel between provinces does not explain the provincial spread, and the district counts are too small to describe.** Of members, `r N$mf_prov$text` are registered with primary-care facilities in the province of residence and `r N$mf_kab$text` in the district of residence (@tbl-mfgeo). Of recorded referrals, `r N$ref_same$text` stay within the district and `r N$ref_cross_prov$text` cross a province boundary (@tbl-referral-geo). Low-rate provinces are not sending patients elsewhere; low-rate provinces are not generating the contacts. The median district has `r N$dist_med$text` weighted patients across `r N$n_districts$text` districts, so the distribution below province level is read as sampling noise (@fig-district).
+
+```{r}
+#| label: tbl-mfgeo
+#| tbl-cap: "Alignment between member residence and registered primary-care facility"
+t_mfgeo()
+```
+
+```{r}
+#| label: tbl-referral-geo
+#| tbl-cap: "Geography of referral"
+t_referral_geo()
+```
+
+*Note.* Referral records. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: fig-district
+#| fig-cap: !expr 'paste0("**A cohort of ", N$n_cohort$text, " patients spread over ", N$n_districts$text, " districts gives sampling noise below the province.** Distribution across districts of the weighted number of served patients, pooled 2015 to 2024. Companion: @tbl-district. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-width: 8
+#| fig-height: 4.4
+f_district()
+```
+
+## RQ3: Through which level of care do patients enter? {#sec-results-rq3}
+
+### Route into care {#sec-rq3-route}
+
+**Nine patients in ten reach a hospital at some point, and two in five also reach primary care.** Of patients, `r N$route_fkrtl$text` are seen only at referral level, `r N$route_both$text` at both levels and `r N$route_fktp$text` only in primary care (@fig-coverage). If primary care is meant to maintain patients on a stable medicine, nearly every patient reaching hospital leaves little room for the role. Primary care sees younger patients than hospitals, with `r N$fktp_u18$text` of patients with a primary-care claim aged under 18 years versus `r N$fkrtl_u18$text` at referral level, and `r N$fktp_60$text` aged 60 years or older versus `r N$fkrtl_60$text` (@tbl-table1).
+
+```{r}
+#| label: fig-coverage
+#| fig-cap: "**Nine patients in ten reach a hospital at some point.** Route into epilepsy care, share of the served population, pooled 2015 to 2024. Companion: @tbl-coverage. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 4
+f_coverage()
+```
+
+### Primary care and hospital {#sec-rq3-levels}
+
+**Primary-care contacts grew faster than the number of patients, and almost every contact carries the unspecified code.** Weighted primary-care contacts rose from `r N$fktp_c15$text` in 2015 to `r N$fktp_c24$text` in 2024, a `r N$fktp_fold$text`-fold rise compared with `r N$w_fold$text`-fold growth in served patients (@tbl-fktp-year). The series counts contacts, so cohort shares cannot be calculated from the series. Of weighted primary-care contacts, `r N$fktp_unspec$text` carry the unspecified code (@tbl-fktp-dx). More first-level contacts are consistent with deeper maintenance care, but the continuity results in @sec-results-rq4 show that added contacts do not translate into more years of contact per patient.
+
+```{r}
+#| label: tbl-fktp-year
+#| tbl-cap: "Primary-care epilepsy contacts by year"
+t_fktp_year()
+```
+
+*Note.* Contacts, not patients. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: tbl-fktp-dx
+#| tbl-cap: "Primary-care contacts by diagnostic group"
+t_fktp_dx()
+```
+
+*Note.* Contacts. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+**Epilepsy care is overwhelmingly outpatient at both levels.** Outpatient visits account for `r N$outpat_share$text` of weighted hospital claims (@tbl-setting, @fig-util). Public facilities account for `r N$pub_share$text` of weighted hospital claims, compared with `r N$priv_share$text` for private facilities (@tbl-ownership), reversing the pattern for ear, nose and throat disease in the same sample, where private claims account for `r N$ent_priv$text`.
+
+```{r}
+#| label: tbl-setting
+#| tbl-cap: "Referral claims by setting"
+t_setting()
+```
+
+```{r}
+#| label: tbl-ownership
+#| tbl-cap: "Referral claims by facility ownership"
+t_ownership()
+```
+
+```{r}
+#| label: fig-util
+#| fig-cap: "**Epilepsy care is overwhelmingly outpatient at both levels.** Weighted contacts by level of care and year. Companion: @tbl-util-year. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 5
+f_util()
+```
+
+### Recorded referral and emergency arrival {#sec-rq3-referral}
+
+**The recorded primary-care referral appears on `r N$ref_rate18$text` of hospital episodes in 2018 and on `r N$ref_rate24$text` in 2024, while zero values before 2018 reflect a recording gap.** The recorded referral share was `r N$ref_rate15$text` in 2015 and 2016, rose to `r N$ref_rate_peak$text` in 2020, and has ranged from `r N$ref_rate_lo$text` to `r N$ref_rate_hi$text` since 2021 (@fig-referral). About two episodes in five lack a recorded referral number, even in recent years. Puskesmas account for `r N$refr_pusk$text` of recorded referring facilities, hospitals `r N$refr_hosp$text`, primary clinics `r N$refr_clin$text` and general practitioners `r N$refr_gp$text` (@tbl-referrer).
+
+```{r}
+#| label: fig-referral
+#| fig-cap: "**The recorded referral rises to about three fifths after 2018 and stays there.** Share of epilepsy referral episodes with a recorded primary-care referral link. The zero values for 2015 and 2016 are a recording gap, not an absence of referral. Companion: @tbl-referral-rate. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.4
+f_referral()
+```
+
+```{r}
+#| label: tbl-referrer
+#| tbl-cap: "Type of referring facility"
+t_referrer()
+```
+
+*Note.* Referral records. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+**The emergency flag is set on about one hospital claim in a hundred in every year, a share that is not credible for a disease whose defining event is a seizure.** The flagged share ranges from `r N$igd_lo$text` to `r N$igd_hi$text` across the decade (@fig-emergency). The emergency flag appears on `r N$status_igd$text` of status epilepticus episodes (@sec-rq5-status). Both figures are consistent with unreliable recording of the emergency flag. Neither figure shows that patients with epilepsy fail to present acutely.
+
+```{r}
+#| label: fig-emergency
+#| fig-cap: "**The emergency flag sits near one per cent for a disease whose defining event is a seizure.** Share of epilepsy referral episodes recorded as arriving through emergency. The share is read as a coding artefact and not as a clinical fact. Companion: @tbl-emergency. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5
+f_emergency()
+```
+
+## RQ4: How many patients are seen again, and how often? {#sec-results-rq4}
+
+### Years with a claim {#sec-rq4-years}
+
+**Two patients in three are seen in a single year of the ten and never again.** Among `r N$n_cohort$text` patients, `r N$single_pct$text` have an epilepsy claim in exactly one year (`r N$single_wt$text` on the weighted scale), while `r N$ge3_pct$text` have claims in three years or more. The cohort median is `r N$median_years$text` year (@tbl-retention, @fig-retention). A patient is seen in a year when any epilepsy claim at either level of care carries the patient's identifier during the year. The definition sets the lowest possible threshold for continuing contact because one primary-care visit in twelve months qualifies. The measure captures any recorded contact and says nothing about care quality or adherence.
+
+```{r}
+#| label: tbl-retention
+#| tbl-cap: "Years of active contact per patient across the ten-year window"
+t_retention()
+```
+
+*Note.* Unique patients. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: fig-retention
+#| fig-cap: !expr 'paste0("**Two patients in three are seen in a single year and never again.** Distribution of the years with any epilepsy contact, per patient, across the 2015 to 2024 window. The share seen in one year is ", N$single_pct$text, ". Companion: @tbl-retention. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024.")'
+#| fig-width: 8
+#| fig-height: 4.2
+f_retention()
+```
+
+**The end of the observation window explains part of the single-year share and cannot explain most of the share.** Patients whose first contact falls in 2024 cannot appear in a second year of observation. Of the `r N$n_cohort$text` patients, `r N$cens_n$text` had a first observed contact in 2024. If every patient with a first contact in 2024 returned in a later year, the single-year share would fall from `r N$single_pct$text` to about `r N$cens_floor$text`. About one patient in two would still be seen in only one year despite a decade of opportunity to return. Antiseizure medicines are not visible in the claims, and seizure control depends on treatment that continues for years (@sec-intro), so a single-year share as large as `r N$single_pct$text` is a loss-to-follow-up figure, not a recovery figure.
+
+**The claims cannot say why patients do not return, and death accounts for few of the patients who do not return.** Patients may have achieved control and stopped attending, moved to paying out of pocket for a generic medicine, changed to a facility outside the sample, disengaged or died. Across the decade, the member file records deaths for `r N$deaths_n$text` patients, or `r N$crude_mort$text` of the cohort (@tbl-mortality). Even if every recorded death occurred among the `r N$single_n$text` patients seen in one year, deaths would account for at most `r N$death_max_share$text` of patients seen in one year.
+
+### Contact intensity and interval {#sec-rq4-intensity}
+
+**Patients with primary-care contact have about three epilepsy contacts a year, and the rhythm has not changed in ten years.** Among patients with a primary-care epilepsy contact, mean primary-care contacts per patient-year range from `r N$aed_lo$text` to `r N$aed_hi$text`, while the median ranges from `r N$aed_med_lo$text` to `r N$aed_med_hi$text`, with no trend (@fig-aed). Observed patient-years rose `r N$aed_py_fold$text`-fold, from `r N$aed_py15$text` to `r N$aed_py24$text`. A service expanding as fast as the primary-care series usually dilutes care intensity because new capacity is absorbed by new patients. Contact intensity held steady, suggesting that the model of care remained stable as more patients entered primary care. The series describes patients with primary-care contact and says nothing about the majority with none or one contact.
+
+```{r}
+#| label: fig-aed
+#| fig-cap: "**Patients with primary-care contact have about three contacts a year, and the rhythm has not changed.** Mean and median primary-care epilepsy contacts per patient-year among patients with a primary-care epilepsy contact. Companion: @tbl-aed. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.4
+f_aed()
+```
+
+**The median interval between consecutive hospital contacts is `r N$gap_med$text` days, and `r N$gap_gt365$text` of the intervals exceed a year.** The interval is computed among patients with at least two hospital contacts (@tbl-visitgap), so the figure describes the retained minority by construction and says nothing about patients who never generate a second interval. The table follows the years-with-a-claim table because using the interval as evidence of continuity would misrepresent the measure.
+
+```{r}
+#| label: tbl-visitgap
+#| tbl-cap: "Intervals between consecutive hospital contacts"
+t_visitgap()
+```
+
+*Note.* Intervals between consecutive hospital claim dates of the same patient. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+## RQ5: How often does status epilepticus appear, and how does the emergency end? {#sec-results-rq5}
+
+### Volume and lethality {#sec-rq5-status}
+
+**Status epilepticus appears in `r N$n_status_pts$text` patients and `r N$status_ep_total$text` episodes in the raw sample, and the number of episodes recorded each year rose `r N$status_fold$text`-fold.** Episodes in the raw sample rose from `r N$status_raw15$text` in 2015 to `r N$status_raw24$text` in 2024, and raw patient counts with an episode from `r N$status_pts15$text` to `r N$status_pts24$text` (@tbl-status-year, @fig-status). The raw cohort count rose `r N$raw_fold$text`-fold over the same years, so status episodes grew faster than patients.
+
+```{r}
+#| label: tbl-status-year
+#| tbl-cap: "Status epilepticus episodes by year"
+t_status_year()
+```
+
+*Note.* Episodes: one admission date of one patient. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+```{r}
+#| label: fig-status
+#| fig-cap: !expr 'paste0("**Raw status epilepticus episodes rise ", N$status_fold$text, "-fold across the decade.** Raw status epilepticus episodes in the one per cent sample, by year. Raw counts are shown because the weighted series rests on tens of episodes in the early years. Companion: @tbl-status-year. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024.")'
+#| fig-width: 8
+#| fig-height: 4.6
+f_status()
+```
+
+**Status epilepticus kills in hospital: `r N$status_cfr$text` of inpatient status claims end in death, against `r N$cfr_all$text` of all epilepsy inpatient claims.** Of `r N$status_inp$text` inpatient claims with a status epilepticus code, `r N$status_deaths$text` ended in death (@tbl-status-cfr). The earlier analysis of prostate claims in the same sample reported a case fatality of `r N$prostate_cfr$text`. Case fatality is based on claims with the status code, and the code appears to be applied more loosely over time. If added claims are milder than true status epilepticus, pooled case fatality understates the lethality of true status epilepticus and overstates the lethality of episodes now coded as status epilepticus. The claims cannot resolve the question without a clinical record.
+
+```{r}
+#| label: tbl-status-cfr
+#| tbl-cap: "Case fatality, status epilepticus against all epilepsy inpatient claims"
+t_status_cfr()
+```
+
+*Note.* Inpatient claims. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+**Two columns of the status series do not behave as clinical knowledge predicts, and both are read as coding findings.** Only `r N$status_igd$text` of status episodes have a recorded emergency department arrival, with annual shares from `r N$status_igd_lo$text` to `r N$status_igd_hi$text` (@tbl-status-ed, @fig-status-share). The inpatient share of status episodes fell from `r N$status_inp15$text` in 2015 to `r N$status_inp24$text` in 2024. A halving of the admitted share for an emergency neurological condition is not a plausible change in practice over nine years. The likelier reading is increasingly broad use of the status code for episodes other than true status epilepticus, supported by cost per episode (@sec-rq7-status).
+
+```{r}
+#| label: fig-status-share
+#| fig-cap: "**The admitted share of status epilepticus episodes halves and the emergency flag is rarely set.** Status epilepticus episodes: share managed as inpatient and share recorded as arriving via emergency, by year. Both are read as coding artefacts and not as clinical facts. Companion: @tbl-status-year. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.6
+f_status_share()
+```
+
+```{r}
+#| label: tbl-status-ed
+#| tbl-cap: "Emergency arrival among status epilepticus episodes"
+t_status_ed()
+```
+
+*Note.* Episodes. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+### Readmission {#sec-rq5-readmission}
+
+**Nearly one admitted patient in four is admitted again within a month.** Of `r N$readmit_index$text` index admissions with a discharge date, `r N$readmit_n$text` were followed by another admission within thirty days of discharge, a rate of `r N$readmit_pct$text` (@tbl-readmit). A thirty-day readmission rate is usually interpreted as a signal about the index admission. For the cohort, years with a claim put the readmission rate in context because follow-up after discharge may be unreliable when two patients in three are not seen in a second year. The claims cannot show whether a medicine review or specialist appointment followed discharge.
+
+```{r}
+#| label: tbl-readmit
+#| tbl-cap: "Thirty-day readmission after an epilepsy admission"
+t_readmit()
+```
+
+*Note.* Index admissions with a discharge date. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+## RQ6: How long do patients stay, how many die, and which other conditions accompany epilepsy? {#sec-results-rq6}
+
+### Length of stay and mortality {#sec-rq6-stay}
+
+**Mean length of stay runs from `r N$los_unspec$text` days for unspecified epilepsy to `r N$los_focal$text` days for focal epilepsy, and across hospital classes from `r N$los_d$text` days in class D to `r N$los_a$text` days in class A.** Stays for status epilepticus last `r N$los_status$text` days, less than stays for focal epilepsy (@tbl-los). Class A hospitals keep patients `r N$los_ratio$text` times as long as class D hospitals (@tbl-los-class, @fig-los). If severity drove length of stay, status epilepticus should have the longest stays. The ordering instead suggests that focal admissions may be for characterisation, while many status admissions are short stabilisations. The pattern fits the coding reading in @sec-rq5-status. The interquartile range is `r N$los_unspec_q1$text` to `r N$los_unspec_q3$text` days for unspecified epilepsy and `r N$los_focal_q1$text` to `r N$los_focal_q3$text` days for focal epilepsy, so most admissions are short.
+
+```{r}
+#| label: tbl-los
+#| tbl-cap: "Length of stay by diagnostic group"
+t_los()
+```
+
+*Note.* Inpatient claims. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: fig-los
+#| fig-cap: !expr 'paste0("**A class A hospital keeps an epilepsy patient ", N$los_ratio_words$text, " times as long as a class D hospital.** Mean length of stay for an epilepsy inpatient claim, by hospital class. Companion: @tbl-los-class. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024.")'
+#| fig-width: 8
+#| fig-height: 4.4
+f_los()
+```
+
+**Inpatient case fatality across all epilepsy claims is `r N$cfr_all$text` and crude ten-year mortality in the cohort is `r N$crude_mort$text`.** Inpatient case fatality exceeds the figure for ear, nose and throat claims in the same sample (`r N$ent_cfr$text`) but remains below the figure for status epilepticus (@tbl-mortality, @tbl-mort-year). Crude mortality also exceeds the `r N$ent_crude$text` figure for ear, nose and throat claims. The ordering matches clinical expectations, a check on the series' internal consistency. The member file records deaths by year, but the records have not been validated against a death register, so crude mortality is read as an order of magnitude.
+
+```{r}
+#| label: tbl-mortality
+#| tbl-cap: "Mortality"
+t_mortality()
+```
+
+*Note.* Inpatient claims and unique patients. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: tbl-mort-year
+#| tbl-cap: "In-hospital deaths by year"
+t_mort_year()
+```
+
+*Note.* Deaths among inpatient claims. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+### Comorbidity {#sec-rq6-comorbidity}
+
+**Stroke and hypertension lead the comorbidity profile, and most patients carry none of the five counted conditions.** Of `r N$n_hosp$text` patients with a hospital claim, `r N$cm_stroke$text` had stroke recorded and `r N$cm_ht$text` had hypertension recorded, ahead of diabetes at `r N$cm_dm$text` and mental disorder at `r N$cm_mental$text` (@tbl-comorbid-count, @fig-comorbid). Claims record head injury for `r N$cm_head$text` and brain tumour for `r N$cm_tumour$text`. Stroke is a recognised cause of epilepsy in adults. A meta-analysis found epilepsy in `r N$nandan_pse$text` of stroke survivors [@nandan2023]. Head injury and brain tumour are structural brain conditions that may also precede epilepsy. The prominence of stroke, head injury and brain tumour in a cohort with `r N$peds_pct$text` children suggests some epilepsy is acquired. Mental disorder may be under-recorded because diagnosis depends on a separate diagnostic contact. Several conditions are up to eight times more common in people with epilepsy than in the general population [@keezer2016].
+
+**Epilepsy splits into two populations inside the cohort.** Among patients with a hospital claim, `r N$cm_none$text` have none of the five counted conditions recorded, `r N$cm_one$text` one, `r N$cm_two$text` two and `r N$cm_three$text` three or more. Most have none recorded, while about one in five has two or more recorded. A costing or care model treating the cohort as one population would suit neither group.
+
+```{r}
+#| label: tbl-comorbid-count
+#| tbl-cap: "Comorbidity count over five conditions"
+t_comorbid_count()
+```
+
+*Note.* Unique patients with a hospital claim. The count treats a missing diagnosis field as no condition. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: fig-comorbid
+#| fig-cap: "**Stroke leads the comorbidity profile, which is what a cohort with a share of acquired epilepsy looks like.** Share of epilepsy patients with a hospital claim carrying each tracked comorbidity anywhere in the hospital claim history. Companion: @tbl-comorbid. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.6
+f_comorbid()
+```
+
+## RQ7: What does the scheme pay, for which services and for which patients? {#sec-results-rq7}
+
+### Spending by year and category {#sec-rq7-spend}
+
+**Recorded spending on the verified amount rose from IDR `r N$ct_bn15$text` billion in 2015 to IDR `r N$ct_bn24$text` billion in 2024, while the mean claim stayed flat in nominal terms.** Spending rose `r N$ct_sp_fold$text`-fold as the number of claims with an amount increased from `r N$ct_cl15$text` to `r N$ct_cl24$text`. The mean claim was IDR `r N$ct_m15$text` in 2015 and IDR `r N$ct_m24$text` in 2024, `r N$ct_mean_para$text` (@tbl-cost-year, @fig-cost-year). The median claim moved from IDR `r N$ct_med15$text` to IDR `r N$ct_med24$text`. Spending therefore grew with volume, not claim price. In most years, verified amounts differ from claimed amounts by under one per cent (@tbl-cost-verified).
+
+```{r}
+#| label: fig-cost-year
+#| fig-cap: !expr 'paste0("**", CT$title_year, ".** Weighted epilepsy claim spend by year, billion rupiah, verified amount (FKL48). The amounts sit on the scale of the sample and not on the national scale. Companion: @tbl-cost-year. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-width: 8
+#| fig-height: 4.8
+f_cost_year()
+```
+
+**Inpatient care accounts for `r N$ct_inp_spend$text` of spending on `r N$ct_inp_claims$text` of claims.** Total recorded spending is IDR `r N$ct_total_bn$text` billion. `r N$ct_blocks$text`. The mean inpatient claim for non-status epilepsy is IDR `r N$ct_ns_mean$text`, compared with IDR `r N$ct_op_mean$text` for the mean outpatient claim (@tbl-cost-setting, @fig-cost-setting). A policy targeting the outpatient majority would reach less than half of spending.
+
+```{r}
+#| label: fig-cost-setting
+#| fig-cap: !expr 'paste0("**", CT$title_setting, ".** Total weighted epilepsy spend by category, billion rupiah, verified amount (FKL48), pooled 2015 to 2024. Companion: @tbl-cost-setting. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-width: 8
+#| fig-height: 4.4
+f_cost_setting()
+```
+
+### Concentration of spending {#sec-rq7-concentration}
+
+**One patient in a hundred carries `r N$ct_p1$text` of spending, and one in ten carries `r N$ct_p10$text`.** The top 5% of patients account for `r N$ct_p5$text` (@tbl-pareto, @fig-pareto). Spending is more concentrated at the top than in the earlier analysis of prostate claims, where the top 1% carried `r N$prostate_p1$text` of spending. The pattern is consistent with a small group of admitted and readmitted patients accounting for more spending than the outpatient majority.
+
+```{r}
+#| label: fig-pareto
+#| fig-cap: !expr 'paste0("**", CT$title_pareto, ".** Cumulative share of spending against cumulative share of patients, ranked by spending, verified amount (FKL48). The dashed line is proportionality. Companion: @tbl-pareto. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.")'
+#| fig-width: 8
+#| fig-height: 4.4
+f_pareto()
+```
+
+### Case-mix groups {#sec-rq7-cbg}
+
+**Care that is not coded as a seizure carries much of the money.** The largest case-mix group by spending is minor chronic disease, outpatient, with IDR `r N$cbg1_bn$text` billion from `r N$cbg1_n$text` claims. The second is mild seizure attack, with IDR `r N$cbg2_bn$text` billion from `r N$cbg2_n$text` claims and a mean of IDR `r N$cbg2_mean$text` per claim. Long-term mechanical ventilation accounts for `r N$cbg_vent_k$text` of the fifteen largest groups, with IDR `r N$cbg_vent_bn$text` billion from `r N$cbg_vent_n$text` claims and mean claims of IDR `r N$cbg_vent_lo$text` to IDR `r N$cbg_vent_hi$text` (@tbl-cbg, @fig-cbg). The case-mix tariff gives the group names in Indonesian.
+
+```{r}
+#| label: tbl-cbg
+#| tbl-cap: "The fifteen largest case-mix groups by spending, verified amount (FKL48)"
+t_cbg()
+```
+
+*Note.* Claims and rupiah, weighted. The names of the groups are those of the INA-CBG tariff. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+```{r}
+#| label: fig-cbg
+#| fig-cap: "**Twelve case-mix groups carry the largest spending, and a group of minor chronic disease leads.** Weighted spending of the twelve largest case-mix groups, billion rupiah, verified amount (FKL48), pooled 2015 to 2024. Companion: @tbl-cbg. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 5.4
+f_cbg()
+```
+
+### The cost of a status epilepticus episode {#sec-rq7-status}
+
+**The cost series corroborates the coding reading of the status epilepticus series.** Mean cost per status episode fell by `r N$ct_edrop$text`, from IDR `r N$ct_em15$text` in 2015 to IDR `r N$ct_em24$text` in 2024. The median fell from IDR `r N$ct_md15$text` in 2015 to IDR `r N$ct_mdlow$text` in `r N$ct_ylow$text`, then failed to recover and ended at IDR `r N$ct_md24$text` in 2024; the median changed by a factor of `r N$ct_mdfactor$text` in one step in the middle of the distribution (@tbl-status-cost, @fig-status-cost). A tariff change would move the mean and median together; a genuine fall in severity would also move both measures together. A collapsing median alongside a drifting mean signals a distribution gaining many cheap episodes while the expensive tail stays in place. The same distribution would result if the status code began to be applied to short outpatient contacts. The inpatient share halving over the same years is the same event in another column.
+
+**The status series after about `r N$ct_ylow$text` therefore counts a broader and milder set of episodes than before.** Series volume growth overstates growth in true status epilepticus, while series case fatality understates the lethality of true status epilepticus. Both the trend and the rate should be reported with the coding limitation. Status epilepticus' share of epilepsy spending fell from `r N$ct_sh15$text` in 2015 to `r N$ct_sh24$text` in 2024, because status spending grew `r N$ct_sgrow$text`-fold while all epilepsy spending grew `r N$ct_agrow$text`-fold.
+
+```{r}
+#| label: tbl-status-cost
+#| tbl-cap: "Status epilepticus spending by year, verified amount (FKL48)"
+t_status_cost()
+```
+
+*Note.* Rupiah, weighted projection. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+```{r}
+#| label: fig-status-cost
+#| fig-cap: !expr 'paste0("**", CT$title_status, ".** Mean and median cost per status epilepticus episode, million rupiah, verified amount (FKL48), not adjusted for inflation. The mean falls gently while the median falls by a factor of ", CT$mdfactor, " and stays down. Companion: @tbl-status-cost-ep. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024.")'
+#| fig-width: 8
+#| fig-height: 4.6
+f_status_cost()
+```
+
+## RQ8: Does the inequality between membership segments depend on age? {#sec-results-rq8}
+
+### The gradient before and after standardising for age {#sec-rq8-gradient}
+
+**Standardising for age barely moves the gradient between membership segments: the highest segment is served `r N$ses_ratio_crude$text` times as often as the lowest before standardising and `r N$ses_ratio_std$text` times after.** Self-paying informal members are served at `r N$ses_pbpu$text` patients per 1,000 members, compared with `r N$ses_apbn$text` in the nationally subsidised segment (@tbl-ses, @tbl-age-std, @fig-agestd). Standardisation leaves the ordering of all five segments unchanged. Rates move from `r N$ses_nw$text` to `r N$std_nw$text` for non-workers and from `r N$ses_ppu$text` to `r N$std_ppu$text` for salaried members, with changes no greater than `r N$std_other_move$text` in the other segments.
+
+```{r}
+#| label: tbl-ses
+#| tbl-cap: "Served rate by membership segment, crude"
+t_ses()
+```
+
+*Note.* Patients per 1,000 members of the segment, pooled 2015 to 2024. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+```{r}
+#| label: tbl-age-std
+#| tbl-cap: "Age-standardised served rate by membership segment"
+t_age_std()
+```
+
+*Note.* Patients per 1,000 members, direct standardisation to the age structure of all members in four age groups. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+```{r}
+#| label: fig-agestd
+#| fig-cap: "**Age standardisation barely moves the epilepsy gradient between membership segments.** Served epilepsy patients per 1,000 members of the same segment, crude and age-standardised, pooled 2015 to 2024. Companion: @tbl-ses and @tbl-age-std. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 4.8
+f_agestd()
+```
+
+**The segment ordering is not the ordering a simple wealth gradient predicts, and the cleanest comparison lies between the subsidised segments and the salaried segment.** Self-paying informal members buy cover directly and may enrol and continue paying when expecting to need care, so selection may raise any disease rate measured for the segment. The salaried segment is served at `r N$ses_ppu$text` per 1,000 members, compared with `r N$ses_apbn$text` in the nationally subsidised segment and `r N$ses_apbd$text` in the locally subsidised segment. A salaried member is `r N$ses_ppu_apbn$text` times as likely to appear as a member of the nationally subsidised segment. The least ambiguous comparison is between the salaried and nationally subsidised segments because neither segment chooses to enrol the way self-paying members do.
+
+### Specialist contact {#sec-rq8-specialist}
+
+**Specialist contact is more unequal than any contact: the highest segment reaches a specialist `r N$spec_seg_ratio$text` times as often as the lowest, against `r N$ses_ratio_crude$text` for any contact.** Referral-level patient rates range from `r N$spec_pbpu$text` per 100,000 members among self-paying informal members to `r N$spec_apbn$text` among members subsidised by the national budget (@tbl-ses-spec, @fig-ses-spec). The two subsidised segments account for `r N$sub_share$text` of membership and have the two lowest rates on both measures. The sample over-represents higher entitlement ward classes (@sec-data-checks), and the sample bias follows the direction of the gradient, so the ratios are read as upper bounds.
+
+```{r}
+#| label: tbl-ses-spec
+#| tbl-cap: "Specialist-seen epilepsy patients by membership segment"
+t_ses_spec()
+```
+
+*Note.* Patients seen at referral level per 100,000 members of the segment, pooled 2015 to 2024. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+```{r}
+#| label: fig-ses-spec
+#| fig-cap: "**Both subsidised segments reach specialist epilepsy care least.** Epilepsy patients seen at referral level per 100,000 members of the same segment, pooled 2015 to 2024. Companion: @tbl-ses-spec. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 4.4
+f_ses_spec()
+```
+
+**The widening of the gradient from any contact to specialist contact is small, because epilepsy has no operation that the system rations.** The earlier analysis of prostate claims found the provincial gap widened from `r N$prostate_prov_ratio$text` to one for consultation to `r N$prostate_surg_ratio$text` to one for surgery. The earlier analysis of ear, nose and throat claims found similar widening, from `r N$ent_prov_ratio$text` to `r N$ent_surg_ratio$text` (@sec-discussion-compare). The epilepsy gradient widens only from `r N$ses_ratio_crude$text` to `r N$spec_seg_ratio$text`. A likely structural reason is that the claims contain no high-threshold procedure for epilepsy, so the second barrier represented by surgery in the other two diseases does not appear in the data.

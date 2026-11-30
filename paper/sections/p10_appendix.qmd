@@ -1,0 +1,214 @@
+# Appendix {.unnumbered}
+
+## A.1 Companion tables {#sec-appendix-companions .unnumbered}
+
+Each table gives values from a Results figure or values cited in a section but otherwise undisplayed, so readers can use the numbers without reading a chart.
+
+```{r}
+#| label: tbl-anchor-variants
+#| tbl-cap: "Companion of @fig-variants: both readings of every share anchor"
+t_variants()
+```
+
+```{r}
+#| label: tbl-anchor-member
+#| tbl-cap: "Companion of @fig-anchor-member: national membership, published against the weighted roster of the sample"
+t_anchor_member()
+```
+
+```{r}
+#| label: tbl-anchor-prov
+#| tbl-cap: "Companion of the provincial shares of @sec-data-checks: provincial share of national membership in 2015, the twelve largest disagreements"
+t_anchor_prov()
+```
+
+```{r}
+#| label: tbl-anchor-class
+#| tbl-cap: "Companion of the ward classes of @sec-data-checks: entitlement ward class composition in 2015"
+t_anchor_class()
+```
+
+```{r}
+#| label: tbl-anchor-util
+#| tbl-cap: "Companion of @fig-anchor-rate: national referral visits, published against the weighted visits of the sample"
+t_anchor_util()
+```
+
+```{r}
+#| label: tbl-anchor-rate
+#| tbl-cap: "Companion of @fig-anchor-rate: visits per 1,000 members, published against the sample"
+t_anchor_rate()
+```
+
+```{r}
+#| label: tbl-prev-year
+#| tbl-cap: "Companion of @fig-prev-year: served patients and served rate per 100,000 members, by year"
+t_prev_year()
+```
+
+```{r}
+#| label: tbl-incidence
+#| tbl-cap: "Companion of @fig-incidence: patients at the first observed contact, by year"
+t_incidence()
+```
+
+```{r}
+#| label: tbl-strata
+#| tbl-cap: "Companion of @fig-strata: diagnostic composition of the served population"
+t_strata()
+```
+
+```{r}
+#| label: tbl-subtype
+#| tbl-cap: "Companion of @fig-subtype: weighted served patients by diagnostic group and year"
+t_subtype_year()
+```
+
+```{r}
+#| label: tbl-peds
+#| tbl-cap: "Companion of @fig-agestruct: age structure of the served population"
+t_peds()
+```
+
+```{r}
+#| label: tbl-peds-year
+#| tbl-cap: "Companion of @fig-peds: paediatric share by year"
+t_peds_year()
+```
+
+```{r}
+#| label: tbl-repr
+#| tbl-cap: "Companion of @fig-repr: representation of each group relative to the share in the membership"
+t_repr()
+```
+
+```{r}
+#| label: tbl-island-rate
+#| tbl-cap: "Companion of @fig-island-rate: served rate by island group"
+t_island_rate()
+```
+
+```{r}
+#| label: tbl-prov-rate
+#| tbl-cap: "Companion of @fig-prov-rate: served rate by province, ranked"
+t_prov_rate()
+```
+
+```{r}
+#| label: tbl-spec-prov
+#| tbl-cap: "Companion of @fig-spec-prov: specialist-seen patients by province"
+t_spec_prov()
+```
+
+```{r}
+#| label: tbl-district
+#| tbl-cap: "Companion of @fig-district: distribution of weighted patients across districts"
+t_district()
+```
+
+```{r}
+#| label: tbl-coverage
+#| tbl-cap: "Companion of @fig-coverage: route into epilepsy care"
+t_coverage()
+```
+
+```{r}
+#| label: tbl-util-year
+#| tbl-cap: "Companion of @fig-util: weighted contacts by year and level of care"
+t_util_year()
+```
+
+```{r}
+#| label: tbl-referral-rate
+#| tbl-cap: "Companion of @fig-referral: share of referral episodes with a recorded primary-care referral"
+t_referral_rate()
+```
+
+```{r}
+#| label: tbl-emergency
+#| tbl-cap: "Companion of @fig-emergency: referral episodes arriving through the emergency department"
+t_emergency()
+```
+
+```{r}
+#| label: tbl-aed
+#| tbl-cap: "Companion of @fig-aed: primary-care contacts per patient-year"
+t_aed()
+```
+
+```{r}
+#| label: tbl-los-class
+#| tbl-cap: "Companion of @fig-los: length of stay by hospital class"
+t_los_class()
+```
+
+```{r}
+#| label: tbl-comorbid
+#| tbl-cap: "Companion of @fig-comorbid: tracked comorbidities among patients with a hospital claim"
+t_comorbid()
+```
+
+```{r}
+#| label: tbl-cost-year
+#| tbl-cap: "Companion of @fig-cost-year: spending by year, verified amount (FKL48)"
+t_cost_year()
+```
+
+```{r}
+#| label: tbl-cost-setting
+#| tbl-cap: "Companion of @fig-cost-setting: spending by category, verified amount (FKL48)"
+t_cost_setting()
+```
+
+```{r}
+#| label: tbl-pareto
+#| tbl-cap: "Companion of @fig-pareto: concentration of spending, verified amount (FKL48)"
+t_pareto()
+```
+
+```{r}
+#| label: tbl-status-cost-ep
+#| tbl-cap: "Companion of @fig-status-cost: cost per status epilepticus episode, verified amount (FKL48)"
+t_status_cost_ep()
+```
+
+## A.2 Claimed and verified spending {#sec-appendix-claimed .unnumbered}
+
+**Every cost figure in the paper uses the verified amount, and the appendix shows the claimed amount for comparison.** The cost tables use raw hospital claims. Applying the same calculation to the claimed amount first reproduced the earlier cost tables from the same data exactly. The verified amount replaces the claimed amount only after the check (@sec-methods-cost).
+
+```{r}
+#| label: tbl-cost-verified
+#| tbl-cap: "Claimed and verified spending by year"
+t_cost_verified()
+```
+
+*Note.* Hospital claims of the cohort with an amount above zero, weighted projection. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+## A.3 Where the exhibits of the earlier edition went {#sec-appendix-map .unnumbered}
+
+**Every table and every figure of the earlier edition is kept, and @tbl-exhibit-map says where each one is now.** The earlier edition numbered its tables from 1 to 61 and printed its figures without a number. The numbers behind each exhibit are written to the files named in the last column when the paper is rendered.
+
+```{r}
+#| label: tbl-exhibit-map
+#| tbl-cap: "Exhibits of the earlier edition and their place in this edition"
+# Reads data/exhibit_map.csv (made when the paper was restructured); the second column is the title as printed in the earlier edition.
+tab(utils::read.csv("data/exhibit_map.csv", check.names = FALSE, stringsAsFactors = FALSE))
+```
+
+*Note.* The conceptual figure of the pathway is new in this edition. *Source:* this study.
+
+{{< include sections/s_codemap.qmd >}}
+
+## A.5 Revision history {#sec-appendix-revisions .unnumbered}
+
+**The paper is revised in numbered editions, and the table lists what changed in each edition.** The table numbers in the rows of the earlier editions are the numbers of those editions (Appendix A.3).
+
+```{r}
+#| label: revision-history
+#| results: asis
+#| echo: false
+# Revision history table. Editions 1 to 4 are as published; the row of edition 5 is written from the tables themselves: every cost figure quoted in the text,
+# old (claimed amount, FKL47, the engine tables of 5 September 2026) to new (verified, FKL48). The row of edition 6 lists the corrections of this edition, old to new.
+source(file.path("R", "10_revisions.R"))
+cat(paste(c("| Edition | Date | What changed |", "|---|---|---|", ROWS_OLD, row5, row6, row7, row8), collapse = "\n"), "\n")
+```

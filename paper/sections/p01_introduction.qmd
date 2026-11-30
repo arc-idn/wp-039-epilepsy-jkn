@@ -1,0 +1,32 @@
+# Introduction {#sec-intro}
+
+## Epilepsy and the national health insurance
+
+**For epilepsy, a common brain disease, time in treatment is a better measure of care than the first consultation.** The International League Against Epilepsy defines epilepsy as a disease of the brain with an enduring predisposition to unprovoked seizures [@fisher2014]. A meta-analysis of `r N$fiest_studies$text` population studies reported an active epilepsy point prevalence of `r N$fiest_prev$text` per 1,000 people and an incidence of `r N$fiest_inc$text` per 100,000 person-years [@fiest2017]. The Global Burden of Disease Study estimated `r N$gbd_n$text` million people with active epilepsy worldwide in 2016, an age-standardised prevalence of `r N$gbd_rate$text` per 100,000 population [@beghi2019].
+
+**Most patients can become seizure-free with an antiseizure medicine, so control depends on diagnosis, review and an unbroken supply of the medicine for years.** In a clinic cohort of `r N$kwan_n$text` patients with newly diagnosed epilepsy, `r N$kwan_all$text` remained seizure-free during treatment or after treatment stopped. Among `r N$kwan_untreated$text` previously untreated patients, `r N$kwan_first$text` became seizure-free on the first medicine and a further `r N$kwan_second$text` on a second or third medicine [@kwan2000].
+
+**Many people with epilepsy in middle-income countries receive no treatment, and the death rate among people with epilepsy is above the rate in the general population.** A systematic review found a treatment gap above `r N$meyer_mid$text` in most lower-middle-income and upper-middle-income countries and above `r N$meyer_low$text` in low-income countries [@meyer2010]. In low-income and middle-income countries, annual mortality was `r N$levira_rate$text` deaths per 1,000 people with epilepsy, and the weighted median standardised mortality ratio was `r N$levira_smr$text` in the higher-quality population studies [@levira2017]. Status epilepticus, a seizure or run of seizures that continues without stopping [@trinka2015], was recorded at `r N$leit_lo$text` to `r N$leit_hi$text` patients per 100,000 adults in population-based studies [@leitinger2020].
+
+**Stroke is one cause of epilepsy in adults, and other chronic diseases are more common among people with epilepsy.** In a meta-analysis, `r N$nandan_pse$text` of stroke survivors developed epilepsy after the stroke [@nandan2023]. Depression, anxiety, dementia, migraine and heart disease are up to eight times more common in people with epilepsy than in the general population [@keezer2016].
+
+**The national health insurance scheme covers most of the Indonesian population, and little is known from JKN claims about how epilepsy care is used.** The social security agency BPJS Kesehatan has operated *Jaminan Kesehatan Nasional* (JKN) since 2014 [@agustina2019; @mboi2018]. Programme managers at BPJS Kesehatan and the Ministry of Health need to know how many people with epilepsy JKN serves, how many remain in care after a first contact, how precisely claims record the diagnosis, how often the emergency form appears and how the emergency ends, what care costs and whether access is equal between members.
+
+## What claims can and cannot show
+
+**Claims describe only people who reach a covered service.** A person appears in the claims only when a facility records an epilepsy diagnosis and submits a claim. People with seizures who do not seek care, people treated outside the scheme and people whose diagnosis was never coded are absent. The served population is therefore a floor under the disease. Claims provide no separable record of antiseizure medicines, no seizure counts, no electroencephalogram or brain imaging results and no reason for a patient's absence in later years. Claims record each patient's route through the health system (primary care, referral, hospital clinic, emergency, admission), diagnoses on each claim, case-mix group, length of stay, verified amount paid, discharge status, membership segment and province.
+
+**The BPJS Kesehatan Sample Data support a national description of epilepsy care.** The data include sampled members and claims for sampled members from 2015 to 2024, with weights projecting the sample to all members [@fatimah2025]. The paper uses the regular sample, a one per cent household sample, to follow the same patients through primary-care and hospital claims for ten years.
+
+## Research questions
+
+The results answer eight questions in separate sections, with each question tied to the hypotheses in @sec-framework.
+
+1. **Size and trend.** How many people does JKN serve for epilepsy each year, and how has the number changed from 2015 to 2024?
+2. **Profile and geography.** Who are the patients by diagnostic group, age, sex, membership segment and island, and where do the patients live and receive care?
+3. **Pathway.** Through which level of care do patients enter, how are the two levels connected, and how is the hospital contact recorded?
+4. **Continuity.** How many patients are seen in more than one year, and how often are the patients who stay seen?
+5. **Status epilepticus and readmission.** How often does status epilepticus appear in the claims, how does the emergency end, and how many admitted patients are admitted again within a month?
+6. **Hospital stay, outcomes and comorbidity.** How long do patients stay in hospital, how many die, and which other conditions accompany epilepsy?
+7. **Cost.** What does the scheme pay, for which services and for which patients?
+8. **Inequality.** Does the conclusion about inequality between membership segments depend on whether the rates are standardised for age?

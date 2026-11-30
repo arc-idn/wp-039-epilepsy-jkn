@@ -1,0 +1,17 @@
+# Answers to the research questions {#sec-answers}
+
+**RQ1, size and trend.** The weighted number of served patients rose from `r N$w15$text` in 2015 to `r N$w24$text` in 2024, while the served rate rose from `r N$rate15$text` to `r N$rate24$text` per 100,000 members, a `r N$rate_fold$text`-fold rise. The pandemic lowered the rate by `r N$pand_drop$text` in 2020, and `r N$new_share24$text` of patients in 2024 were at the first observed contact.
+
+**RQ2, profile and geography.** Three in four patients carry the code for other or unspecified epilepsy (`r N$strata_unspec$text`). Children make up `r N$peds_pct$text` of patients. Self-paying informal members are over-represented `r N$ri_pbpu$text` times. The served rate is `r N$prov_ratio$text` times higher in `r N$prov_hi_name$text` than in `r N$prov_lo_name$text`, with Maluku-Papua at about a third of the rate of Java and Bali-Nusa Tenggara.
+
+**RQ3, pathway.** Over the decade, `r N$route_fkrtl$text` of patients were seen only in hospital and `r N$route_both$text` at both levels. Primary-care contacts grew `r N$fktp_fold$text`-fold. In 2024, `r N$ref_rate24$text` of hospital episodes have a recorded primary-care referral. The emergency flag is set on about one claim in a hundred.
+
+**RQ4, continuity.** Of the patients, `r N$single_pct$text` are seen in one year only and `r N$ge3_pct$text` in three years or more. Patients with a primary-care contact have about three primary-care contacts per patient-year. The median interval between hospital contacts is `r N$gap_med$text` days.
+
+**RQ5, status epilepticus and readmission.** Raw status epilepticus episodes rose `r N$status_fold$text`-fold. Case fatality for inpatient status claims is `r N$status_cfr$text`, and the emergency flag is set on `r N$status_igd$text` of episodes. Of the index admissions, `r N$readmit_pct$text` are followed by another admission within thirty days.
+
+**RQ6, hospital stay, outcomes and comorbidity.** Mean stay ranges from `r N$los_unspec$text` days for unspecified epilepsy to `r N$los_focal$text` days for focal epilepsy. The mean stay in class A hospitals is `r N$los_ratio$text` times as long as in class D hospitals. Inpatient case fatality is `r N$cfr_all$text`. Among patients with a hospital claim, `r N$cm_stroke$text` have recorded stroke, `r N$cm_ht$text` have recorded hypertension, and `r N$cm_none$text` have no record of any of the five counted conditions.
+
+**RQ7, cost.** Recorded spending on the verified amount rose from IDR `r N$ct_bn15$text` billion in 2015 to IDR `r N$ct_bn24$text` billion in 2024. Inpatient care accounts for `r N$ct_inp_spend$text` of spending, and the top 10% of patients account for `r N$ct_p10$text` of spending.
+
+**RQ8, inequality.** The ratio of the highest to the lowest membership segment rate is `r N$ses_ratio_crude$text` before and `r N$ses_ratio_std$text` after standardising for age. The ranking of the five segments stays the same. Specialist contact is more unequal, at `r N$spec_seg_ratio$text` to one, and the two subsidised segments are served least on both measures.
